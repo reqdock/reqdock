@@ -259,7 +259,7 @@ function createSshTunnelService({
   killGraceMs = 2000
 } = {}) {
   const activeTunnels = new Map();
-  const askpassDir = path.join(baseDir || os.tmpdir(), '.ovo-ssh-askpass');
+  const askpassDir = path.join(baseDir || os.tmpdir(), '.reqdock-ssh-askpass');
 
   function ensureAskpassWrapper() {
     fs.mkdirSync(askpassDir, { recursive: true });

@@ -7,7 +7,7 @@ const { validateFlow, executeFlow } = require('../../renderer/lib/flow-engine');
 describe('flow-engine', () => {
   it('validates missing requestId and invalid cycles outside foreach', () => {
     const missingReqFlow = {
-      kind: 'ovo-frito-flow',
+      kind: 'reqdock-flow',
       version: 1,
       nodes: [{ id: 'n1', type: 'request', requestId: 'req_missing' }],
       edges: []
@@ -17,7 +17,7 @@ describe('flow-engine', () => {
     assert.match(res1.errors[0], /req_missing/);
 
     const cyclicFlow = {
-      kind: 'ovo-frito-flow',
+      kind: 'reqdock-flow',
       version: 1,
       nodes: [
         { id: 'n1', type: 'delay', ms: 0 },
@@ -33,7 +33,7 @@ describe('flow-engine', () => {
     assert.match(res2.errors[0], /cycle/i);
 
     const foreachCycleFlow = {
-      kind: 'ovo-frito-flow',
+      kind: 'reqdock-flow',
       version: 1,
       nodes: [
         { id: 'f1', type: 'foreach', itemsExpr: '@n1.json.items', itemVar: 'currentItem' },
@@ -50,7 +50,7 @@ describe('flow-engine', () => {
 
   it('branches correctly on condition true vs false and marks unreached branch skipped', async () => {
     const flow = {
-      kind: 'ovo-frito-flow',
+      kind: 'reqdock-flow',
       version: 1,
       nodes: [
         { id: 'n1', type: 'request', requestId: 'req_create' },
@@ -92,7 +92,7 @@ describe('flow-engine', () => {
 
   it('iterates foreach over 3-element array passing {{currentItem}} and {{itemIndex}}', async () => {
     const flow = {
-      kind: 'ovo-frito-flow',
+      kind: 'reqdock-flow',
       version: 1,
       nodes: [
         { id: 'n1', type: 'request', requestId: 'req_list' },
@@ -135,7 +135,7 @@ describe('flow-engine', () => {
 
   it('enforces maxSteps infinite loop guard', async () => {
     const flow = {
-      kind: 'ovo-frito-flow',
+      kind: 'reqdock-flow',
       version: 1,
       nodes: [
         { id: 'n1', type: 'delay', ms: 0 },
@@ -159,7 +159,7 @@ describe('flow-engine', () => {
 
   it('propagates {{@n1.json.token}} across request bindings and sql_assert', async () => {
     const flow = {
-      kind: 'ovo-frito-flow',
+      kind: 'reqdock-flow',
       version: 1,
       nodes: [
         { id: 'n1', type: 'request', requestId: 'req_login' },

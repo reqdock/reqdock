@@ -343,7 +343,7 @@ function createGitSync({ storage, vault, folderSync, syncDirs, gitRunner, dataDi
     const diff = await git(repo, ['diff', '--cached', '--quiet', '--', rel], { cwd: root });
     if (!diff.ok) {
       const colName = col?.name || repo.collectionId;
-      const message = commitMessage || `Ovo Frito: atualiza ${colName} (${new Date().toISOString()})`;
+      const message = commitMessage || `ReqDock: atualiza ${colName} (${new Date().toISOString()})`;
       const authorArgs = [];
       if (repo.authorName) authorArgs.push('-c', `user.name=${repo.authorName}`);
       if (repo.authorEmail) authorArgs.push('-c', `user.email=${repo.authorEmail}`);
@@ -380,7 +380,7 @@ function createGitSync({ storage, vault, folderSync, syncDirs, gitRunner, dataDi
       const res = await git(repo, ['reset', '--hard', `origin/${repo.branch}`], { cwd: repoPath(repo) });
       if (!res.ok) return { ok: false, code: 'GIT_ERROR', message: gitRunner.redact(res.stderr || res.message, res._secrets) };
       upsertRepo({ ...repo, lastSyncStatus: 'ok' });
-      // watcher do folder-sync reimporta os .ovo atualizados
+      // watcher do folder-sync reimporta os .reqdock atualizados
       emit('pm:git:synced', { repoId, ok: true });
       return { ok: true };
     }

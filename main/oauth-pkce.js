@@ -108,7 +108,7 @@ function createOAuthPkce({ openExternal, httpEngine, oauthTokenManager, timeoutM
           }
 
           res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-          res.end('<h1>Autorização concluída</h1><p>Você pode fechar esta aba e voltar ao Ovo Frito.</p>');
+          res.end('<h1>Autorização concluída</h1><p>Você pode fechar esta aba e voltar ao ReqDock.</p>');
           try {
             const tokens = await exchangeCode({
               tokenUrl,

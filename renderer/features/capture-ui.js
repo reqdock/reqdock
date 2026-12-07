@@ -283,7 +283,7 @@
         caBtn.onclick = () => {
           const a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob([res.caCertPem], { type: 'application/x-pem-file' }));
-          a.download = 'ovo-frito-ca.crt';
+          a.download = 'reqdock-ca.crt';
           a.click();
           URL.revokeObjectURL(a.href);
         };

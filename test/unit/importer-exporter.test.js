@@ -87,7 +87,7 @@ test('importer converte Postman v2.1 e OpenAPI', () => {
   assert.equal(openApi.items[0].url, 'https://api.test/v1/users');
 });
 
-test('exporter gera .bru e .ovo sanitizando segredos', () => {
+test('exporter gera .bru e .reqdock sanitizando segredos', () => {
   const tab = {
     name: 'Get',
     method: 'GET',
@@ -110,7 +110,7 @@ test('exporter gera .bru e .ovo sanitizando segredos', () => {
   assert.match(bru, /res\.status: eq 200/);
 
   const ovo = JSON.parse(exporter.generateOvoContent(tab));
-  assert.equal(ovo.format, 'ovo-frito/v1');
+  assert.equal(ovo.format, 'reqdock/v1');
   assert.equal(ovo.request.auth.token, '');
   assert.equal(ovo.request.headers[0].value, '');
   assert.equal(ovo.request.headers[1].value, 'application/json');
@@ -118,6 +118,6 @@ test('exporter gera .bru e .ovo sanitizando segredos', () => {
 
 test('exporter.generateCodeSnippet cobre ovo e bru', () => {
   const tab = { name: 'Get', method: 'GET', url: 'https://api.test', headers: [], auth: { type: 'none' }, body: { mode: 'none' } };
-  assert.match(exporter.generateCodeSnippet(tab, 'ovo'), /"format": "ovo-frito\/v1"/);
+  assert.match(exporter.generateCodeSnippet(tab, 'ovo'), /"format": "reqdock\/v1"/);
   assert.match(exporter.generateCodeSnippet(tab, 'bru'), /get \{/);
 });

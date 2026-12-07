@@ -9,11 +9,11 @@ const path = require('node:path');
 const { loadRequests, toJUnit } = require('../../main/cli-runner');
 
 describe('cli-runner', () => {
-  it('loads envelope .ovo request exported by the app', () => {
+  it('loads envelope .reqdock request exported by the app', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdo-cli-'));
-    const file = path.join(dir, 'login.ovo');
+    const file = path.join(dir, 'login.reqdock');
     fs.writeFileSync(file, JSON.stringify({
-      format: 'ovo-frito/v1',
+      format: 'reqdock/v1',
       type: 'request',
       request: {
         name: 'Login',

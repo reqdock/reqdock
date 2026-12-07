@@ -295,7 +295,7 @@ test.describe('F-20 — Paste Universal & Suporte .http / .rest (E2E)', () => {
     try {
       const { page, tmpDir } = app;
       const ovoCollection = JSON.stringify({
-        format: 'ovo-frito/v1',
+        format: 'reqdock/v1',
         type: 'collection',
         collection: {
           name: 'SecretHttpCol',

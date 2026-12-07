@@ -331,10 +331,10 @@ describe('bug-report (F-02)', () => {
     assert.ok(!html.includes('...[truncado em 256 KB]'));
     assert.ok(html.includes('🐞éç中'));
 
-    // Now test > 2 MB cap in HTML & .ovo
+    // Now test > 2 MB cap in HTML & .reqdock
     const over2mb = 'a'.repeat(2200000);
     const hugePack = {
-      format: 'ovo-frito/v1',
+      format: 'reqdock/v1',
       type: 'repro-pack',
       exportedAt: '2026-11-28T00:00:00.000Z',
       environmentLabel: '',
@@ -420,9 +420,9 @@ describe('bug-report (F-02)', () => {
     assert.ok(backtickMd.includes('````'), 'Markdown must use longer fence when body contains ```');
   });
 
-  it('handles missing/partial tab data and supports .ovo repro-pack JSON roundtrip', () => {
+  it('handles missing/partial tab data and supports .reqdock repro-pack JSON roundtrip', () => {
     const minimal = bugReport.sanitizeExecution({});
-    assert.equal(minimal.format, 'ovo-frito/v1');
+    assert.equal(minimal.format, 'reqdock/v1');
     assert.equal(minimal.type, 'repro-pack');
     assert.equal(minimal.capturedExecution.status, 0);
     assert.deepEqual(minimal.capturedExecution.testResults, { assertions: [], captures: [] });
@@ -431,7 +431,7 @@ describe('bug-report (F-02)', () => {
     const jsonText = bugReport.toOvoReproJson(pack);
     const parsed = JSON.parse(jsonText);
 
-    assert.equal(parsed.format, 'ovo-frito/v1');
+    assert.equal(parsed.format, 'reqdock/v1');
     assert.equal(parsed.type, 'repro-pack');
     assert.equal(parsed.environmentLabel, 'Staging');
     assert.equal(parsed.request.method, 'POST');

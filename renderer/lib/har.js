@@ -137,7 +137,7 @@
   const pairs = (rows) => rows.map(([name, value]) => ({ name: String(name), value: String(value ?? '') }));
   const ms = (v) => (typeof v === 'number' && v >= 0 ? v : -1);
 
-  function toHar(entries, { creator = 'Ovo Frito', secrets = [] } = {}) {
+  function toHar(entries, { creator = 'ReqDock', secrets = [] } = {}) {
     const hidden = (name, value) => (SENSITIVE_RE.test(name) ? '' : value);
     const log = {
       version: '1.2',

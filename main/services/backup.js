@@ -77,7 +77,7 @@ function exportBackup({ storage, dataDir } = {}) {
   }
 
   return {
-    format: 'ovo-frito-backup/v1',
+    format: 'reqdock-backup/v1',
     exportedAt: new Date().toISOString(),
     collections,
     profiles,
@@ -88,8 +88,8 @@ function exportBackup({ storage, dataDir } = {}) {
 
 function parseAndPreviewBackup(rawInput) {
   const obj = typeof rawInput === 'string' ? JSON.parse(rawInput) : rawInput;
-  if (!obj || typeof obj !== 'object' || obj.format !== 'ovo-frito-backup/v1') {
-    throw new Error('Arquivo de backup inválido (esperado formato ovo-frito-backup/v1)');
+  if (!obj || typeof obj !== 'object' || !['reqdock-backup/v1', 'ovo-frito-backup/v1'].includes(obj.format)) {
+    throw new Error('Arquivo de backup inválido (esperado formato reqdock-backup/v1)');
   }
   return {
     ok: true,

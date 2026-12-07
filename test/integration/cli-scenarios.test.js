@@ -12,7 +12,7 @@ const { createCliRunner, toJunit } = (() => {
 })();
 
 describe('cli-runner scenarios integration (F-13)', () => {
-  it('executes 3 scenarios in a single .ovo request and emits 3 distinct <testcase> entries in JUnit XML', async () => {
+  it('executes 3 scenarios in a single .reqdock request and emits 3 distinct <testcase> entries in JUnit XML', async () => {
     const server = http.createServer((req, res) => {
       let body = '';
       req.on('data', (c) => { body += c; });
@@ -37,14 +37,14 @@ describe('cli-runner scenarios integration (F-13)', () => {
     try {
       const colDir = path.join(tmpDir, 'col');
       fs.mkdirSync(colDir, { recursive: true });
-      fs.writeFileSync(path.join(colDir, 'collection.ovo'), JSON.stringify({
-        format: 'ovo-frito/v1',
+      fs.writeFileSync(path.join(colDir, 'collection.reqdock'), JSON.stringify({
+        format: 'reqdock/v1',
         type: 'collection',
         name: 'ScenariosSuite',
         variables: []
       }));
-      fs.writeFileSync(path.join(colDir, 'pix.ovo'), JSON.stringify({
-        format: 'ovo-frito/v1',
+      fs.writeFileSync(path.join(colDir, 'pix.reqdock'), JSON.stringify({
+        format: 'reqdock/v1',
         type: 'request',
         request: {
           name: 'Criar Pix',

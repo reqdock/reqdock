@@ -37,7 +37,7 @@
     return val;
   }
 
-  // Versão segura para disco: esvazia segredos e auth sensível (mesmas regras do serializer .ovo)
+  // Versão segura para disco: esvazia segredos e auth sensível (mesmas regras do serializer .reqdock)
   function sanitizeForDisk(item) {
     if (!item || typeof item !== 'object') return item;
     const clone = JSON.parse(JSON.stringify(item));

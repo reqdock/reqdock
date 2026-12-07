@@ -105,7 +105,7 @@
     btn.id = 'btnOpenBugReportModal';
     btn.type = 'button';
     btn.className = 'btn-small';
-    btn.title = 'Gerar pacote sanitizado de Bug Report (Markdown, HTML offline ou .ovo)';
+    btn.title = 'Gerar pacote sanitizado de Bug Report (Markdown, HTML offline ou .reqdock)';
     btn.textContent = 'Reportar Bug';
     toolbar.appendChild(btn);
 
@@ -129,7 +129,7 @@
               <div class="chain-actions s-d-flex s-gap-xs s-wrap-wrap">
                 <button id="btnBugReportCopyMd" class="btn-small" type="button">Copiar Markdown</button>
                 <button id="btnBugReportDownloadHtml" class="btn-small" type="button">Baixar HTML Offline</button>
-                <button id="btnBugReportDownloadOvo" class="btn-small" type="button">Baixar .ovo Reproduzível</button>
+                <button id="btnBugReportDownloadOvo" class="btn-small" type="button">Baixar .reqdock Reproduzível</button>
               </div>
             </div>
             <pre id="bugReportPreviewPre" class="response-pre s-minh-220 s-maxh-340"></pre>
@@ -183,7 +183,7 @@
       if (!pack || !bugReport) return;
       const json = bugReport.toOvoReproJson(pack);
       const slug = slugifyName(pack.request?.name || pack.request?.url);
-      triggerDownload(`repro-${slug}.ovo`, json, 'application/json;charset=utf-8');
+      triggerDownload(`repro-${slug}.reqdock`, json, 'application/json;charset=utf-8');
     });
   }
 

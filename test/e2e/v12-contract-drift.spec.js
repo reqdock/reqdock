@@ -174,7 +174,7 @@ test.describe('F-03 — Contract Drift Radar (E2E)', () => {
     }
   });
 
-  test('E2E-T1-F03-06: learnedSchemaIr persists across .ovo export and import into a new tab', async () => {
+  test('E2E-T1-F03-06: learnedSchemaIr persists across .reqdock export and import into a new tab', async () => {
     let step = 1;
     const app = await launchApp({
       handler: (req, res) => {
@@ -378,7 +378,7 @@ test.describe('F-03 — Contract Drift Radar (E2E)', () => {
     }
   });
 
-  test('E2E-T2-F03-05: legacy v1.1 .ovo import without learnedSchemaIr learns baseline and detects subsequent drift', async () => {
+  test('E2E-T2-F03-05: legacy v1.1 .reqdock import without learnedSchemaIr learns baseline and detects subsequent drift', async () => {
     let step = 1;
     const app = await launchApp({
       handler: (req, res) => {
@@ -393,7 +393,7 @@ test.describe('F-03 — Contract Drift Radar (E2E)', () => {
     try {
       const { page, baseUrl } = app;
       const legacyOvo = JSON.stringify({
-        format: 'ovo-frito/v1',
+        format: 'reqdock/v1',
         type: 'request',
         exportedAt: '2026-01-01T00:00:00.000Z',
         request: {

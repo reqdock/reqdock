@@ -115,17 +115,17 @@ describe('git-sync integration', { timeout: 120000 }, () => {
     assert.equal(res.ok, true);
   });
 
-  it('sync commits .ovo files and pushes to remote', async () => {
+  it('sync commits .reqdock files and pushes to remote', async () => {
     if (!hasGit) return;
     const res = await gitSync.sync('repo_test123');
     assert.equal(res.ok, true, JSON.stringify(res));
 
-    // remoto deve conter collection.ovo + request .ovo na subpasta
+    // remoto deve conter collection.reqdock + request .reqdock na subpasta
     git(['-c', 'core.autocrlf=false', 'clone', remoteDir, otherDir], tmpDir);
-    const colMeta = path.join(otherDir, 'minha-api', 'collection.ovo');
-    const reqFile = fs.readdirSync(path.join(otherDir, 'minha-api')).find((f) => f.endsWith('.ovo') && f !== 'collection.ovo');
-    assert.ok(fs.existsSync(colMeta), 'collection.ovo deve existir no remoto');
-    assert.ok(reqFile, 'request .ovo deve existir no remoto');
+    const colMeta = path.join(otherDir, 'minha-api', 'collection.reqdock');
+    const reqFile = fs.readdirSync(path.join(otherDir, 'minha-api')).find((f) => f.endsWith('.reqdock') && f !== 'collection.reqdock');
+    assert.ok(fs.existsSync(colMeta), 'collection.reqdock deve existir no remoto');
+    assert.ok(reqFile, 'request .reqdock deve existir no remoto');
     const parsed = JSON.parse(fs.readFileSync(colMeta, 'utf8'));
     assert.equal(parsed.name, 'Minha API');
   });
@@ -156,12 +156,12 @@ describe('git-sync integration', { timeout: 120000 }, () => {
   it('conflict is detected, rebase aborted, and resolveConflict(remote) restores remote state', async () => {
     if (!hasGit) return;
     const cloneDir = path.join(dataDir, 'git-repos', 'repo_test123');
-    const metaPath = path.join(cloneDir, 'minha-api', 'collection.ovo');
+    const metaPath = path.join(cloneDir, 'minha-api', 'collection.reqdock');
 
     // remoto muda a mesma linha que o local vai mudar
-    const remoteMeta = JSON.parse(fs.readFileSync(path.join(otherDir, 'minha-api', 'collection.ovo'), 'utf8'));
+    const remoteMeta = JSON.parse(fs.readFileSync(path.join(otherDir, 'minha-api', 'collection.reqdock'), 'utf8'));
     remoteMeta.name = 'Remote Name';
-    fs.writeFileSync(path.join(otherDir, 'minha-api', 'collection.ovo'), JSON.stringify(remoteMeta, null, 2));
+    fs.writeFileSync(path.join(otherDir, 'minha-api', 'collection.reqdock'), JSON.stringify(remoteMeta, null, 2));
     git(['add', '-A'], otherDir);
     git(['-c', 'user.email=o@o.dev', '-c', 'user.name=Other', 'commit', '-m', 'remote rename'], otherDir);
     git(['push'], otherDir);

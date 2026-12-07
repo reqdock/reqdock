@@ -61,7 +61,7 @@ describe('CLI --data/--folder/--profile/budget (FUT-02/04/15)', () => {
     fs.mkdirSync(path.join(dir, 'data'));
     fs.writeFileSync(path.join(dir, 'data', 'profiles.json'), JSON.stringify([{ id: 'p1', name: 'Staging', variables: [{ key: 'base', value: base }] }]));
     const item = (name, folder, extra) => ({ name, folder, method: 'GET', ...extra });
-    fs.writeFileSync(path.join(dir, 'col.ovo'), JSON.stringify({
+    fs.writeFileSync(path.join(dir, 'col.reqdock'), JSON.stringify({
       type: 'collection',
       collection: {
         name: 'c',
@@ -72,7 +72,7 @@ describe('CLI --data/--folder/--profile/budget (FUT-02/04/15)', () => {
         ]
       }
     }));
-    fs.writeFileSync(path.join(dir, 'slow.ovo'), JSON.stringify({
+    fs.writeFileSync(path.join(dir, 'slow.reqdock'), JSON.stringify({
       type: 'collection',
       collection: { name: 's', perfBudget: { timeMs: 100 }, items: [item('Slow', '', { url: `${base}/slow` })] }
     }));
@@ -87,7 +87,7 @@ describe('CLI --data/--folder/--profile/budget (FUT-02/04/15)', () => {
 
   it('iterates data rows without leaking chaining; --folder and --profile work', async () => {
     seen.length = 0;
-    const res = await run(['col.ovo', '--profile', 'staging', '--folder', 'api/users', '--data', 'users.csv']);
+    const res = await run(['col.reqdock', '--profile', 'staging', '--folder', 'api/users', '--data', 'users.csv']);
     assert.equal(res.code, 0, res.stderr);
     const { results } = JSON.parse(res.stdout);
     assert.deepEqual(results.map((r) => r.iteration), [1, 1, 2, 2, 3, 3]);
@@ -96,12 +96,12 @@ describe('CLI --data/--folder/--profile/budget (FUT-02/04/15)', () => {
   });
 
   it('exits 2 on unknown profile or folder', async () => {
-    assert.equal((await run(['col.ovo', '--profile', 'nope'])).code, 2);
-    assert.equal((await run(['col.ovo', '--folder', 'nada'])).code, 2);
+    assert.equal((await run(['col.reqdock', '--profile', 'nope'])).code, 2);
+    assert.equal((await run(['col.reqdock', '--folder', 'nada'])).code, 2);
   });
 
   it('collection budget fails the run', async () => {
-    const res = await run(['slow.ovo']);
+    const res = await run(['slow.reqdock']);
     assert.equal(res.code, 1, res.stderr);
     assert.equal(JSON.parse(res.stdout).results[0].assertions[0].passed, false);
   });

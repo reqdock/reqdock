@@ -25,7 +25,7 @@ function loadDataRows(filePath) {
 
 // Só lê profiles.json: a CLI não cria nem altera dados do app.
 function loadProfile(nameOrId, dataDir) {
-  const dir = path.resolve(dataDir || process.env.CDO_DATA_DIR || path.join(process.cwd(), 'data'));
+  const dir = path.resolve(dataDir || process.env.REQDOCK_DATA_DIR || process.env.CDO_DATA_DIR || path.join(process.cwd(), 'data'));
   const file = path.join(dir, 'profiles.json');
   const profiles = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
   const wanted = String(nameOrId).toLowerCase();

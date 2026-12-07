@@ -58,7 +58,7 @@
     { name: 'TE', desc: 'Transfer encodings aceitos', values: ['trailers'] },
     { name: 'Traceparent', desc: 'Contexto W3C Trace Context', values: [] },
     { name: 'Upgrade', desc: 'Upgrade de protocolo', values: ['websocket'] },
-    { name: 'User-Agent', desc: 'Identificação do cliente HTTP', values: ['OvoFrito/1.1.0', 'Mozilla/5.0'] },
+    { name: 'User-Agent', desc: 'Identificação do cliente HTTP', values: ['ReqDock/1.1.0', 'Mozilla/5.0'] },
     { name: 'Via', desc: 'Proxies intermediários', values: [] },
     { name: 'Warning', desc: 'Avisos sobre a mensagem', values: [] },
     { name: 'X-Api-Key', desc: 'Chave de API customizada', values: ['{{api_key}}'] },

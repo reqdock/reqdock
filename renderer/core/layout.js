@@ -1694,7 +1694,7 @@ async function init() {
     col.variables.push({ key: '', value: '', enabled: true });
     renderKeyValueTable('collectionVarsTable', col.variables, () => {}, {
       key: 'Variável da Collection (ex: service_prefix)',
-      value: 'Valor (viaja no arquivo .ovo da Collection)'
+      value: 'Valor (viaja no arquivo .reqdock da Collection)'
     });
   });
 
@@ -1771,7 +1771,7 @@ async function init() {
     }
   });
 
-  // Network Modal (Proxy, Certificado SSL/TLS, mTLS & Exportar Workspace .ovo)
+  // Network Modal (Proxy, Certificado SSL/TLS, mTLS & Exportar Workspace .reqdock)
   document.getElementById('btnOpenNetworkModal')?.addEventListener('click', () => openNetworkModal());
   document.getElementById('statusNetworkSummary')?.addEventListener('click', () => openNetworkModal('network'));
 
@@ -1984,7 +1984,7 @@ async function init() {
     renderSidebar();
   });
 
-  // Modal Importar (.ovo / cURL / OpenAPI / Postman v2.1 / Bruno .bru)
+  // Modal Importar (.reqdock / cURL / OpenAPI / Postman v2.1 / Bruno .bru)
   document.getElementById('btnOpenImportModal').addEventListener('click', () => {
     const ta = document.getElementById('importTextarea');
     ta.value = '';
@@ -2015,7 +2015,7 @@ async function init() {
     delete ta.dataset.importFileName;
     if (!raw) return;
 
-    // 0. Arquivo Nativo .ovo (Ovo Frito: Request, Collection, Workspace ou Repro Pack)
+    // 0. Arquivo Nativo .reqdock (ReqDock: Request, Collection, Workspace ou Repro Pack)
     const ovoParsed = parseOvoFile(raw);
     if (ovoParsed) {
       if (ovoParsed.kind === 'workspace') {
@@ -2033,7 +2033,7 @@ async function init() {
         await persistStore('collections');
         await persistStore('profiles');
         document.getElementById('importModal').classList.add('hidden');
-        document.getElementById('statusMessage').textContent = `Workspace nativo .ovo importado (${ovoParsed.collections.length} Collections e ${importedProfiles.length} Profiles)!`;
+        document.getElementById('statusMessage').textContent = `Workspace nativo .reqdock importado (${ovoParsed.collections.length} Collections e ${importedProfiles.length} Profiles)!`;
         renderAll();
         return;
       }
@@ -2054,7 +2054,7 @@ async function init() {
         state.activeTabId = ovoParsed.tab.id;
         await saveSessionState();
         document.getElementById('importModal').classList.add('hidden');
-        document.getElementById('statusMessage').textContent = `Arquivo nativo .ovo ("${ovoParsed.tab.name}") importado em nova aba!`;
+        document.getElementById('statusMessage').textContent = `Arquivo nativo .reqdock ("${ovoParsed.tab.name}") importado em nova aba!`;
         renderAll();
         return;
       }
@@ -2062,7 +2062,7 @@ async function init() {
         state.collections.push(ovoParsed.collection);
         await persistStore('collections');
         document.getElementById('importModal').classList.add('hidden');
-        document.getElementById('statusMessage').textContent = `Collection nativa .ovo "${ovoParsed.collection.name}" (${ovoParsed.collection.items.length} requisições) importada!`;
+        document.getElementById('statusMessage').textContent = `Collection nativa .reqdock "${ovoParsed.collection.name}" (${ovoParsed.collection.items.length} requisições) importada!`;
         renderAll();
         return;
       }
@@ -2173,10 +2173,10 @@ async function init() {
       }
     }
 
-    document.getElementById('statusMessage').textContent = 'Entrada inválida: informe arquivo .ovo, cURL, fetch, PowerShell, HTTP cru, .http/.rest, .bru (Bruno), OpenAPI 3.0 ou JSON Postman v2.1.';
+    document.getElementById('statusMessage').textContent = 'Entrada inválida: informe arquivo .reqdock, cURL, fetch, PowerShell, HTTP cru, .http/.rest, .bru (Bruno), OpenAPI 3.0 ou JSON Postman v2.1.';
   });
 
-  // Modal Codegen + Exportador .ovo e .bru
+  // Modal Codegen + Exportador .reqdock e .bru
   function updateCodegenPreview() {
     const lang = document.getElementById('codegenLangSelect').value;
     document.getElementById('codegenOutputPre').textContent = generateCodeSnippet(getActiveTab(), lang);

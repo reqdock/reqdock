@@ -1,4 +1,4 @@
-/* U-03: drag-and-drop de arquivos (.ovo, .bru, cURL, OpenAPI) na janela. */
+/* U-03: drag-and-drop de arquivos (.reqdock, .bru, cURL, OpenAPI) na janela. */
 (function () {
   'use strict';
 
@@ -10,7 +10,7 @@
     overlay = document.createElement('div');
     overlay.id = 'fileDropOverlay';
     overlay.classList.add('file-drop-overlay');
-    overlay.innerHTML = '<div class="s-fs-lg s-fw-600 s-c-ink s-bg-color-shadow-100 s-p-sm-lg s-r-radius">Solte o arquivo aqui (.ovo, .bru, .har, cURL, OpenAPI)</div>';
+    overlay.innerHTML = '<div class="s-fs-lg s-fw-600 s-c-ink s-bg-color-shadow-100 s-p-sm-lg s-r-radius">Solte o arquivo aqui (.reqdock, .bru, .har, cURL, OpenAPI)</div>';
     document.body.appendChild(overlay);
     return overlay;
   }
@@ -29,9 +29,9 @@
   }
 
   async function handleFiles(files) {
-    const file = Array.from(files || []).find((f) => /\.(ovo|bru|json|txt|http|rest|har)$/i.test(f.name) || f.type.includes('json') || f.type.includes('text'));
+    const file = Array.from(files || []).find((f) => /\.(reqdock|ovo|bru|json|txt|http|rest|har)$/i.test(f.name) || f.type.includes('json') || f.type.includes('text'));
     if (!file) {
-      window.CDO?.toast?.show({ message: 'Formato não suportado. Use .ovo, .bru, .har, .json ou texto cURL.', type: 'warn' });
+      window.CDO?.toast?.show({ message: 'Formato não suportado. Use .reqdock, .bru, .har, .json ou texto cURL.', type: 'warn' });
       return;
     }
     const text = await file.text();
@@ -55,13 +55,13 @@
       handleFiles(e.dataTransfer.files);
     });
 
-    // Colar/abrir .ovo via seletor de arquivo também fica acessível pela paleta.
+    // Colar/abrir .reqdock via seletor de arquivo também fica acessível pela paleta.
     const reg = window.CDO?.commands;
     if (reg?.register) {
       try {
         reg.register({
           id: 'action.openFile',
-          title: 'Abrir arquivo de Requisição (.ovo, .bru, cURL, OpenAPI...)',
+          title: 'Abrir arquivo de Requisição (.reqdock, .bru, cURL, OpenAPI...)',
           category: 'Importação',
           sub: 'Selecionar arquivo do disco',
           run: () => document.getElementById('importFileInput')?.click()

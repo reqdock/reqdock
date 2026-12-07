@@ -32,7 +32,7 @@ async function launchApp({ handler, listenAll = false } = {}) {
     const { port } = server.address();
     const baseUrl = `http://127.0.0.1:${port}`;
 
-    const electronEnv = { ...process.env, CDO_DATA_DIR: tmpDir };
+    const electronEnv = { ...process.env, REQDOCK_DATA_DIR: tmpDir };
     delete electronEnv.ELECTRON_RUN_AS_NODE;
 
     electronApp = await electron.launch({
@@ -225,7 +225,7 @@ async function openBugReportModalFromMenu(page) {
 
 function getVisibleBugReportModal(page) {
   return page.locator('.modal-backdrop:not(.hidden) .modal').filter({
-    hasText: /Baixar \.ovo Reproduzível|Reportar Bug/i
+    hasText: /Baixar \.reqdock Reproduzível|Reportar Bug/i
   }).first();
 }
 

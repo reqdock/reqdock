@@ -45,7 +45,7 @@
   }
 
   /**
-   * Validates a .flow.ovo document: node/edge integrity, missing requestId
+   * Validates a .flow.reqdock document: node/edge integrity, missing requestId
    * (when requestLookup is provided), and invalid cycles outside `foreach`.
    */
   function validateFlow(flowDoc, requestLookup = null) {

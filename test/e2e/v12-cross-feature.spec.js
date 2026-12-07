@@ -26,7 +26,7 @@ const {
 test.describe('v1.2 Tier 3 — Cross-Feature Pairwise Combinations (E2E)', () => {
   test.describe.configure({ mode: 'serial' });
 
-  test('E2E-T3-01: F-03 + F-02 — Contract Drift banner -> Enviar p/ Bug Report -> PII mask -> .ovo repro-pack roundtrip', async () => {
+  test('E2E-T3-01: F-03 + F-02 — Contract Drift banner -> Enviar p/ Bug Report -> PII mask -> .reqdock repro-pack roundtrip', async () => {
     let step = 1;
     const app = await launchApp({
       handler: (req, res) => {
@@ -55,7 +55,7 @@ test.describe('v1.2 Tier 3 — Cross-Feature Pairwise Combinations (E2E)', () =>
       await modal.getByLabel(/Mascarar PII/i).check();
 
       const { text: ovoText } = await captureDownloadText(page, tmpDir, () =>
-        modal.getByRole('button', { name: /Baixar \.ovo Reproduzível/i }).click()
+        modal.getByRole('button', { name: /Baixar \.reqdock Reproduzível/i }).click()
       );
       expect(ovoText).not.toContain('u@test.com');
 
@@ -165,7 +165,7 @@ test.describe('v1.2 Tier 3 — Cross-Feature Pairwise Combinations (E2E)', () =>
     }
   });
 
-  test('E2E-T3-04: F-20 + F-03 — .http import -> info field_added default banner -> .ovo export/import -> breaking drift', async () => {
+  test('E2E-T3-04: F-20 + F-03 — .http import -> info field_added default banner -> .reqdock export/import -> breaking drift', async () => {
     let step = 1;
     const app = await launchApp({
       handler: (req, res) => {
@@ -196,7 +196,7 @@ test.describe('v1.2 Tier 3 — Cross-Feature Pairwise Combinations (E2E)', () =>
       await page.click('#btnSend');
       await expect(getDriftBanner(page)).toBeVisible({ timeout: 5000 });
 
-      // Export single request .ovo, re-import into fresh tab, and verify breaking drift
+      // Export single request .reqdock, re-import into fresh tab, and verify breaking drift
       await page.click('#btnOpenCodeModal');
       await expect(page.locator('#codeModal')).toBeVisible();
       await page.selectOption('#codegenLangSelect', 'ovo');
@@ -259,7 +259,7 @@ test.describe('v1.2 Tier 3 — Cross-Feature Pairwise Combinations (E2E)', () =>
       const md = await readOsClipboard(electronApp);
 
       const { text: ovoText } = await captureDownloadText(page, tmpDir, () =>
-        modal.getByRole('button', { name: /Baixar \.ovo Reproduzível/i }).click()
+        modal.getByRole('button', { name: /Baixar \.reqdock Reproduzível/i }).click()
       );
 
       for (const out of [md, ovoText]) {
