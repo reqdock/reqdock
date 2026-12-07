@@ -1,5 +1,5 @@
 {
-  "name": "reqdock",
+  "name": "@reqdock/reqdock",
   "productName": "ReqDock — 100% Local-First API Client",
   "version": "1.0.0",
   "description": "ReqDock — Cliente HTTP portátil 100% Local-First com exportação nativa .reqdock",
@@ -9,11 +9,25 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/reqdock/reqdock.git"
+    "url": "git+https://github.com/reqdock/reqdock.git"
   },
   "main": "main.js",
   "bin": {
-    "reqdock": "./cli.js"
+    "reqdock": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "main.js",
+    "preload.js",
+    "server-fallback.js",
+    "main",
+    "renderer",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22"
   },
   "scripts": {
     "start": "electron .",

@@ -11,7 +11,7 @@ Cliente de APIs que roda só no seu computador. Tem app desktop (Electron), vers
 
 - **App:** `npm start`
 - **Web:** `npm run web` (`http://127.0.0.1:3456`)
-- **CLI:** `node cli.js run <arquivo.reqdock|pasta>`
+- **CLI:** `npx @reqdock/reqdock run <arquivo.reqdock|pasta>` ou `node cli.js run <arquivo.reqdock|pasta>`
 
 ---
 
