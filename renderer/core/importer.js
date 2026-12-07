@@ -225,7 +225,8 @@ function parseOvoFile(rawText) {
 
     if (
       parsed &&
-      (parsed.format?.startsWith('ovo-frito') ||
+      (parsed.format?.startsWith('reqdock') ||
+        parsed.format?.startsWith('ovo-frito') || // legado
         parsed.format?.startsWith('carro-do-ovo') || // legado
         parsed.type === 'request' ||
         parsed.type === 'collection' ||

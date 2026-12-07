@@ -91,7 +91,7 @@ paths:
                   name:
                     type: string
 `);
-    const colPath = path.join(tmpDir, 'col.ovo');
+    const colPath = path.join(tmpDir, 'col.reqdock');
     fs.writeFileSync(colPath, JSON.stringify({
       type: 'collection',
       collection: {

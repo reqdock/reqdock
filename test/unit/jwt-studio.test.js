@@ -116,7 +116,7 @@ describe('main/jwt-studio', () => {
       privateKeyEncoding: { type: 'pkcs8', format: 'pem' }
     });
 
-    const claims = { iss: 'ovo-frito', sub: 'rsa-test', exp: 2000000000 };
+    const claims = { iss: 'reqdock', sub: 'rsa-test', exp: 2000000000 };
     const signed = signJwt({
       header: { typ: 'JWT' },
       claims,

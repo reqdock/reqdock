@@ -4,7 +4,7 @@ Cliente de APIs que roda só no seu computador. Tem app desktop (Electron), vers
 
 - **App:** `npm start`
 - **Web:** `npm run web` (`http://127.0.0.1:3456`)
-- **CLI:** `node cli.js run <arquivo.ovo|pasta>`
+- **CLI:** `node cli.js run <arquivo.reqdock|pasta>`
 
 ---
 
@@ -26,7 +26,7 @@ npm.cmd run web      # versão no navegador: http://127.0.0.1:3456
 
 Dicas:
 - Colou um `curl` na URL? O app converte sozinho.
-- Para trazer coisas de fora, use **Workspace → Importar** ou arraste o arquivo para a janela. Aceita `.ovo`, Postman, Bruno, OpenAPI e cURL.
+- Para trazer coisas de fora, use **Workspace → Importar** ou arraste o arquivo para a janela. Aceita `.reqdock`, Postman, Bruno, OpenAPI e cURL.
 
 ---
 
@@ -98,7 +98,7 @@ Aba **Authorization**: Bearer, Basic, API Key, OAuth 2.0 (Client Credentials, Pa
 - Tempo detalhado (DNS, conexão, TLS, primeiro byte, download).
 - **Gerar:** tipos (TypeScript, Zod, Python, Java, Go), JSON Schema e rota no Mock.
 - **Paginar Tudo:** segue as páginas da API e junta os resultados.
-- **Reportar Bug:** gera um pacote sem segredos (Markdown, HTML ou `.ovo`).
+- **Reportar Bug:** gera um pacote sem segredos (Markdown, HTML ou `.reqdock`).
 
 ---
 
@@ -122,7 +122,7 @@ O que cada ferramenta faz:
 - **Race condition:** dispara várias cópias no mesmo instante para achar falhas de concorrência.
 - **Auditoria de segurança:** testa falhas comuns da OWASP API (sem auth, IDOR, mass assignment, injeção, headers).
 - **Túnel SSH** (no Profile): acessa banco ou API atrás de um servidor SSH. Também pode usar uma instância EC2 como bastion: faça o login AWS pelo botão e informe o ID da instância (precisa do AWS CLI e do Session Manager plugin).
-- **Git e sincronizar com pasta:** guardam a Collection como arquivos `.ovo` para versionar.
+- **Git e sincronizar com pasta:** guardam a Collection como arquivos `.reqdock` para versionar.
 
 ---
 
@@ -138,9 +138,9 @@ O que cada ferramenta faz:
 
 ## 11. Exportar e backup
 
-- Botão de exportar ao lado de **Salvar**: `.ovo`, `.bru` ou código (cURL e outros).
-- Exports `.ovo` saem sem tokens, senhas e chaves.
-- **Config → Dados:** backup completo (`.ovo-backup`), com o cofre ainda criptografado.
+- Botão de exportar ao lado de **Salvar**: `.reqdock`, `.bru` ou código (cURL e outros).
+- Exports `.reqdock` saem sem tokens, senhas e chaves.
+- **Config → Dados:** backup completo (`.reqdock-backup`), com o cofre ainda criptografado.
 
 ---
 

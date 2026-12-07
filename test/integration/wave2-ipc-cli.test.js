@@ -62,7 +62,7 @@ describe('Wave 2 integration (CARD-05, CARD-06, CARD-07)', () => {
     await new Promise((r) => server.listen(0, '127.0.0.1', r));
     const { port } = server.address();
 
-    const colFile = path.join(tmpDir, 'col.ovo');
+    const colFile = path.join(tmpDir, 'col.reqdock');
     fs.writeFileSync(colFile, JSON.stringify({
       type: 'collection',
       collection: {

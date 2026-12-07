@@ -24,7 +24,7 @@ describe('CARD-01: CLI --seed reproducibility', () => {
     await new Promise((r) => server.listen(0, '127.0.0.1', r));
     const { port } = server.address();
 
-    const colFile = path.join(tmpDir, 'seed.ovo');
+    const colFile = path.join(tmpDir, 'seed.reqdock');
     fs.writeFileSync(colFile, JSON.stringify({
       type: 'collection',
       collection: {

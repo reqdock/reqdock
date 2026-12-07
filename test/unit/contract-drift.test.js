@@ -179,7 +179,7 @@ describe('contract-drift', () => {
     const parsed = ovo.parseRequest(serialized);
     assert.deepEqual(parsed.learnedSchemaIr, learned);
 
-    // Legacy .ovo without learnedSchemaIr or invalid non-object values -> null
+    // Legacy .reqdock without learnedSchemaIr or invalid non-object values -> null
     const legacySerialized = ovo.serializeRequest({ id: 'r2', name: 'Legacy', method: 'GET', url: 'https://x.test' });
     assert.equal(ovo.parseRequest(legacySerialized).learnedSchemaIr, null);
     assert.equal(ovo.parseRequest(JSON.stringify({ id: 'r3', learnedSchemaIr: 'bad' })).learnedSchemaIr, null);
@@ -192,11 +192,11 @@ describe('contract-drift', () => {
 
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdo-drift-cli-'));
     try {
-      const envFile = path.join(tmpDir, 'req.ovo');
+      const envFile = path.join(tmpDir, 'req.reqdock');
       fs.writeFileSync(
         envFile,
         JSON.stringify({
-          format: 'ovo-frito/v1',
+          format: 'reqdock/v1',
           type: 'request',
           request: { id: 'e1', name: 'Env', method: 'GET', url: 'http://127.0.0.1/ok', learnedSchemaIr: learned }
         })

@@ -36,10 +36,10 @@ describe('folder-sync integration', () => {
     fs.rmSync(syncDir, { recursive: true, force: true });
   });
 
-  it('writes collection.ovo and nested request files, and blocks path traversal', () => {
+  it('writes collection.reqdock and nested request files, and blocks path traversal', () => {
     folderSync.enable({ collectionId: 'col_s', dirPath: syncDir });
-    assert.equal(fs.existsSync(path.join(syncDir, 'collection.ovo')), true);
-    assert.equal(fs.existsSync(path.join(syncDir, 'Health', 'ping-1234.ovo')), true);
-    assert.throws(() => resolveSafePath(syncDir, '../outside.ovo'), { code: 'PATH_TRAVERSAL' });
+    assert.equal(fs.existsSync(path.join(syncDir, 'collection.reqdock')), true);
+    assert.equal(fs.existsSync(path.join(syncDir, 'Health', 'ping-1234.reqdock')), true);
+    assert.throws(() => resolveSafePath(syncDir, '../outside.reqdock'), { code: 'PATH_TRAVERSAL' });
   });
 });

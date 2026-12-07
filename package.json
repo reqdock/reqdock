@@ -2,14 +2,14 @@
   "name": "reqdock",
   "productName": "ReqDock — 100% Local-First API Client",
   "version": "2.0.5",
-  "description": "ReqDock — Cliente HTTP portátil 100% Local-First com exportação nativa .ovo",
+  "description": "ReqDock — Cliente HTTP portátil 100% Local-First com exportação nativa .reqdock",
   "author": {
     "name": "cviniciusdr",
     "email": "cviniciusdr@users.noreply.github.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/cviniciusdr/carro-do-ovo.git"
+    "url": "https://github.com/reqdock/reqdock.git"
   },
   "main": "main.js",
   "bin": {

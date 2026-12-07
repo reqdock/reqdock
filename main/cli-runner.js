@@ -24,9 +24,13 @@ const flowEngine = require('../renderer/lib/flow-engine');
 const { createGrpcClient } = require('./services/grpc-client');
 const { withCollectionBudget } = require('../renderer/lib/perf-budget');
 
+// '.ovo' é o formato legado (antes do ReqDock): continua sendo lido.
+const DOC_EXTS = ['.reqdock', '.ovo'];
 function isOvoFile(filePath) {
-  return path.extname(filePath).toLowerCase() === '.ovo';
+  return DOC_EXTS.includes(path.extname(filePath).toLowerCase());
 }
+const isMetaFile = (name) => name === 'collection.reqdock' || name === 'collection.ovo';
+const isFlowFile = (name) => name.endsWith('.flow.reqdock') || name.endsWith('.flow.ovo');
 
 function normalizeRequest(raw) {
   const r = raw && typeof raw === 'object' ? raw : {};
@@ -62,7 +66,7 @@ function parseOvoDocument(rawText) {
   } catch {
     parsed = null;
   }
-  if (parsed?.kind === 'ovo-frito-flow') return { type: 'flow', flow: parsed };
+  if ((parsed?.kind === 'reqdock-flow' || parsed?.kind === 'ovo-frito-flow')) return { type: 'flow', flow: parsed };
   if (parsed?.type === 'request' && parsed.request) return { type: 'request', request: normalizeRequest(parsed.request) };
   if (parsed?.type === 'collection' && parsed.collection) return { type: 'collection', collection: parsed.collection };
   return { type: 'request', request: ovoSerializer.parseRequest(rawText) };
@@ -73,14 +77,14 @@ function loadRequests(targetPath) {
   const stat = fs.statSync(resolved);
   if (stat.isFile()) {
     if (!isOvoFile(resolved)) {
-      throw new Error('O CLI aceita apenas arquivos .ovo ou pastas com collection.ovo + requests .ovo.');
+      throw new Error('O CLI aceita apenas arquivos .reqdock (ou .ovo legado) ou pastas com collection.reqdock + requests .reqdock.');
     }
     const doc = parseOvoDocument(fs.readFileSync(resolved, 'utf8'));
     if (doc.type === 'flow') {
       const dir = path.dirname(resolved);
       const siblingRequests = [];
       const colFiles = fs.readdirSync(dir, { withFileTypes: true })
-        .filter((d) => d.isFile() && isOvoFile(d.name) && d.name !== 'collection.ovo' && !d.name.endsWith('.flow.ovo'))
+        .filter((d) => d.isFile() && isOvoFile(d.name) && !isMetaFile(d.name) && !isFlowFile(d.name))
         .map((d) => path.join(dir, d.name));
       for (const f of colFiles) {
         try {
@@ -112,7 +116,7 @@ function loadRequests(targetPath) {
     return { requests: [doc.request], collection: null };
   }
 
-  const metaPath = path.join(resolved, 'collection.ovo');
+  const metaPath = ['collection.reqdock', 'collection.ovo'].map((n) => path.join(resolved, n)).find((p) => fs.existsSync(p)) || path.join(resolved, 'collection.reqdock');
   let collection = null;
   if (fs.existsSync(metaPath)) {
     const metaRaw = fs.readFileSync(metaPath, 'utf8');
@@ -137,7 +141,7 @@ function loadRequests(targetPath) {
   }
   const files = fs
     .readdirSync(resolved, { withFileTypes: true })
-    .filter((d) => d.isFile() && isOvoFile(d.name) && d.name !== 'collection.ovo')
+    .filter((d) => d.isFile() && isOvoFile(d.name) && !isMetaFile(d.name))
     .map((d) => path.join(resolved, d.name))
     .sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
@@ -151,7 +155,7 @@ function loadRequests(targetPath) {
         requests.push(doc.request);
       }
     } catch (err) {
-      requests.push({ id: path.basename(file, '.ovo'), name: path.basename(file, '.ovo'), __loadError: err.message });
+      requests.push({ id: path.basename(file, path.extname(file)), name: path.basename(file, path.extname(file)), __loadError: err.message });
     }
   }
   return { requests, collection };
@@ -602,7 +606,7 @@ function createCliRunner({ dataDir, variables = {}, database = null, dbEngine: e
     return results;
   }
 
-  // Caminhos relativos do .proto partem da pasta do .ovo.
+  // Caminhos relativos do .proto partem da pasta do .reqdock.
   function buildGrpcSpec(item, vars) {
     const cfg = item.grpc || {};
     const absolute = (p) => (p ? path.resolve(protoBaseDir, interpolate(p, vars)) : p);
@@ -681,7 +685,7 @@ function createCliRunner({ dataDir, variables = {}, database = null, dbEngine: e
     const resolvedTarget = path.resolve(targetPath);
     protoBaseDir = fs.statSync(resolvedTarget).isDirectory() ? resolvedTarget : path.dirname(resolvedTarget);
     if (loaded.flow) {
-      if (dataRows || folders.length) process.stderr.write('Aviso: --data e --folder são ignorados em fluxos .flow.ovo.\n');
+      if (dataRows || folders.length) process.stderr.write('Aviso: --data e --folder são ignorados em fluxos .flow.reqdock.\n');
       const flowOut = await runFlow(loaded.flow, { ...options, requests: loaded.requests });
       return flowOut.results;
     }

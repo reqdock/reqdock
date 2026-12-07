@@ -28,14 +28,14 @@
         width="34"
         height="34"
         alt=""
-        title="ReqDock: 100% Local-First API Client (.ovo)"
+        title="ReqDock: 100% Local-First API Client (.reqdock)"
         src="egg.png"
       />
       <span class="brand-title">ReqDock</span>
       <div class="cdo-dropdown">
         <button id="btnMenuWorkspace" class="btn-small ml-8" type="button" data-dropdown-toggle="workspaceMenuSlot" title="Ações de Workspace (Importar, Sync, Docs)"><i data-icon="folder"></i> Workspace <i data-icon="chevron-down"></i></button>
         <div id="workspaceMenuSlot" class="cdo-menu-popover hidden">
-          <button id="btnOpenImportModal" class="btn-small" type="button" title="Importar Collection (.ovo, cURL, OpenAPI, Postman, .bru)"><i data-icon="upload"></i> Importar Collection</button>
+          <button id="btnOpenImportModal" class="btn-small" type="button" title="Importar Collection (.reqdock, cURL, OpenAPI, Postman, .bru)"><i data-icon="upload"></i> Importar Collection</button>
         </div>
       </div>
     </div>
@@ -64,7 +64,7 @@
       </div>
 
       <button id="btnOpenNetworkModal" class="btn-small" title="Abrir Menu de Configurações (Disposição das Janelas, Tema, Proxy, Certificado SSL e Cookies)"><i data-icon="settings"></i> Config</button>
-      <button id="btnOpenManualModal" class="btn-small" title="Abrir Manual Completo do ReqDock (Atalhos, Variáveis, Chaining, Proxy/mTLS e .ovo)"><i data-icon="book"></i> Manual</button>
+      <button id="btnOpenManualModal" class="btn-small" title="Abrir Manual Completo do ReqDock (Atalhos, Variáveis, Chaining, Proxy/mTLS e .reqdock)"><i data-icon="book"></i> Manual</button>
     </div>
   </header>
 
@@ -149,7 +149,7 @@
         <div class="request-header-actions">
           <button id="btnSaveToCollection" class="btn-secondary" title="Salvar na Collection (Ctrl+S)"><i data-icon="save"></i> Salvar</button>
           <button id="btnQuickCopyCurl" class="btn-secondary" title="Copiar requisição como comando cURL em 1 clique"><i data-icon="copy"></i> cURL</button>
-          <button id="btnOpenCodeModal" class="btn-secondary" title="Exportar arquivo nativo .ovo, .bru ou gerar Snippet de Código"><i data-icon="code"></i> Code / .ovo</button>
+          <button id="btnOpenCodeModal" class="btn-secondary" title="Exportar arquivo nativo .reqdock, .bru ou gerar Snippet de Código"><i data-icon="code"></i> Code / .reqdock</button>
           <div class="cdo-dropdown">
             <button id="btnMenuReqMore" class="btn-secondary" type="button" data-dropdown-toggle="reqMoreMenuSlot" title="Mais ações da requisição (Comparar, Load Test, GraphQL, Ferramentas)"><i data-icon="zap"></i> Avançado <i data-icon="chevron-down"></i></button>
             <div id="reqMoreMenuSlot" class="cdo-menu-popover hidden">
@@ -849,27 +849,27 @@
     </div>
   </div>
 
-  <!-- Modal Importar (.ovo / cURL / OpenAPI / Postman v2.1 / Bruno .bru) -->
+  <!-- Modal Importar (.reqdock / cURL / OpenAPI / Postman v2.1 / Bruno .bru) -->
   <div id="importModal" class="modal-backdrop hidden">
     <div class="modal modal-large">
       <div class="modal-header">
-        <h3>Importar .ovo (ReqDock), cURL, OpenAPI 3.0, Postman v2.1 ou .bru</h3>
+        <h3>Importar .reqdock (ReqDock), cURL, OpenAPI 3.0, Postman v2.1 ou .bru</h3>
         <button id="btnCloseImportModal" class="btn-icon" aria-label="Fechar"><i data-icon="x"></i></button>
       </div>
       <div class="modal-body">
         <div class="pane-header">
           <span>Origem da importação</span>
           <label class="btn-small">
-            Carregar Arquivo (.ovo / .json / .bru)
-            <input id="importFileInput" type="file" accept=".ovo,.json,.bru,.http,.rest,.har,application/json,text/plain" class="hidden" />
+            Carregar Arquivo (.reqdock / .json / .bru)
+            <input id="importFileInput" type="file" accept=".reqdock,.ovo,.json,.bru,.http,.rest,.har,application/json,text/plain" class="hidden" />
           </label>
         </div>
-        <p class="pane-hint">Carregue um arquivo nativo <code>.ovo</code>, comando <code>curl</code>, <code>OpenAPI 3.0</code>, <code>.bru</code> ou Collection Postman.</p>
+        <p class="pane-hint">Carregue um arquivo nativo <code>.reqdock</code>, comando <code>curl</code>, <code>OpenAPI 3.0</code>, <code>.bru</code> ou Collection Postman.</p>
         <textarea
           id="importTextarea"
           class="code-textarea"
           spellcheck="false"
-          placeholder="Cole um arquivo .ovo (ReqDock), comando curl -X POST …, OpenAPI 3.0, .bru ou JSON Postman v2.1"
+          placeholder="Cole um arquivo .reqdock (ReqDock), comando curl -X POST …, OpenAPI 3.0, .bru ou JSON Postman v2.1"
         ></textarea>
       </div>
       <div class="modal-footer">
@@ -878,11 +878,11 @@
     </div>
   </div>
 
-  <!-- Modal Gerador de Código + Exportador Nativo (.ovo) e Bruno (.bru) -->
+  <!-- Modal Gerador de Código + Exportador Nativo (.reqdock) e Bruno (.bru) -->
   <div id="codeModal" class="modal-backdrop hidden">
     <div class="modal modal-large">
       <div class="modal-header">
-        <h3>&lt;/&gt; Exportar Arquivo Nativo .ovo / Snippet de Código / .bru</h3>
+        <h3>&lt;/&gt; Exportar Arquivo Nativo .reqdock / Snippet de Código / .bru</h3>
         <button id="btnCloseCodeModal" class="btn-icon" aria-label="Fechar"><i data-icon="x"></i></button>
       </div>
       <div class="modal-body">
@@ -890,7 +890,7 @@
           <div class="chain-actions">
             <label for="codegenLangSelect">Formato:</label>
             <select id="codegenLangSelect" class="select-input">
-              <option value="ovo">ReqDock (.ovo: Formato Nativo Local)</option>
+              <option value="ovo">ReqDock (.reqdock: Formato Nativo Local)</option>
               <option value="bru">Bruno (.bru: Arquivo Git-Native Local)</option>
               <option value="curl">cURL (Bash / Terminal)</option>
               <option value="fetch">JavaScript (fetch)</option>
@@ -909,7 +909,7 @@
         <pre id="codegenOutputPre" class="response-pre"></pre>
       </div>
       <div class="modal-footer">
-        <button id="btnDownloadOvoFile" class="btn-small">Baixar .ovo</button>
+        <button id="btnDownloadOvoFile" class="btn-small">Baixar .reqdock</button>
         <button id="btnDownloadBruFile" class="btn-small">Baixar .bru</button>
         <button id="btnCopyCodegen" class="btn-small">Copiar</button>
       </div>
@@ -1088,7 +1088,7 @@
           <span><strong>Variáveis da Collection</strong></span>
           <button id="btnAddCollectionVar" class="btn-small">+ Variável da Collection</button>
         </div>
-        <p class="pane-hint">Viajam junto no arquivo <code>.ovo</code> da Collection.</p>
+        <p class="pane-hint">Viajam junto no arquivo <code>.reqdock</code> da Collection.</p>
         <div id="collectionVarsTable" class="kv-table"></div>
       </div>
       <div class="modal-footer">
@@ -1259,7 +1259,7 @@
           </div>
         </div>
 
-        <!-- Aba: Dados: Cookies, Armazenamento Local & Backup .ovo -->
+        <!-- Aba: Dados: Cookies, Armazenamento Local & Backup .reqdock -->
         <div class="cfg-pane" id="cfgPane-data" role="tabpanel">
           <div class="env-profile-config-card">
             <div class="pane-header">
@@ -1270,10 +1270,10 @@
             </p>
             <div class="row-flex u-wrap u-stretch">
               <button id="btnOpenCookiesModal" type="button" class="btn-small" title="Gerenciar Cookie Jar Local (./data/cookies.json)">Gerenciar Cookies <span id="badgeCookieJar"></span></button>
-              <button id="btnExportWorkspaceOvo" type="button" class="btn-small" title="Exportar Workspace Completo (Collections, Profiles e Configurações) em um único arquivo .ovo">Exportar Workspace (.ovo)</button>
-              <button id="btnExportWorkspaceBackup" type="button" class="btn-small" title="Exportar Backup Completo (.ovo-backup com cofre criptografado)">Exportar Backup (.ovo-backup)</button>
-              <button id="btnRestoreWorkspaceBackup" type="button" class="btn-small" title="Restaurar Backup Completo (.ovo-backup)">Restaurar Backup</button>
-              <input id="restoreBackupFileInput" type="file" accept=".ovo-backup,.json" class="hidden" />
+              <button id="btnExportWorkspaceOvo" type="button" class="btn-small" title="Exportar Workspace Completo (Collections, Profiles e Configurações) em um único arquivo .reqdock">Exportar Workspace (.reqdock)</button>
+              <button id="btnExportWorkspaceBackup" type="button" class="btn-small" title="Exportar Backup Completo (.reqdock-backup com cofre criptografado)">Exportar Backup (.reqdock-backup)</button>
+              <button id="btnRestoreWorkspaceBackup" type="button" class="btn-small" title="Restaurar Backup Completo (.reqdock-backup)">Restaurar Backup</button>
+              <input id="restoreBackupFileInput" type="file" accept=".reqdock-backup,.ovo-backup,.json" class="hidden" />
             </div>
           </div>
         </div>
@@ -1404,7 +1404,7 @@
         <div class="env-profile-config-card">
           <h4>1. O que é</h4>
           <p>
-            Um cliente de APIs que roda só no seu computador. Nada vai para a nuvem: collections, Profiles, histórico e configurações ficam na pasta <code>./data/</code>. Para compartilhar, exporte em <code>.ovo</code>.
+            Um cliente de APIs que roda só no seu computador. Nada vai para a nuvem: collections, Profiles, histórico e configurações ficam na pasta <code>./data/</code>. Para compartilhar, exporte em <code>.reqdock</code>.
           </p>
         </div>
 
@@ -1415,7 +1415,7 @@
             <li>Escolha o método, cole a URL e clique em <strong>Enviar</strong>.</li>
             <li>Salve com <code>Ctrl + S</code>. A request vai para uma Collection na barra lateral.</li>
             <li>Colou um <code>curl</code> na URL? O app converte sozinho.</li>
-            <li>Para trazer coisas de fora, use <strong>Workspace → Importar</strong> ou arraste o arquivo para a janela (<code>.ovo</code>, Postman, Bruno, OpenAPI, cURL).</li>
+            <li>Para trazer coisas de fora, use <strong>Workspace → Importar</strong> ou arraste o arquivo para a janela (<code>.reqdock</code>, Postman, Bruno, OpenAPI, cURL).</li>
           </ul>
         </div>
 

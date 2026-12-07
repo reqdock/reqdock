@@ -67,7 +67,7 @@ describe('perf-budget-cli integration', () => {
     fs.writeFileSync(
       filePath,
       JSON.stringify({
-        format: 'ovo-frito/v1',
+        format: 'reqdock/v1',
         type: 'request',
         request: reqObj
       }),
@@ -77,7 +77,7 @@ describe('perf-budget-cli integration', () => {
   }
 
   it('exits 0 when timeMs, sizeBytes, and timings.ttfbMs budgets pass', async () => {
-    const file = writeOvoRequest('pass.ovo', {
+    const file = writeOvoRequest('pass.reqdock', {
       name: 'FastSmall',
       method: 'GET',
       url: `${baseUrl}/fast-small`,
@@ -97,7 +97,7 @@ describe('perf-budget-cli integration', () => {
   });
 
   it('exits 1 when timeMs <= budget fails', async () => {
-    const file = writeOvoRequest('slow-fail.ovo', {
+    const file = writeOvoRequest('slow-fail.reqdock', {
       name: 'SlowBudgetFail',
       method: 'GET',
       url: `${baseUrl}/slow`,
@@ -116,7 +116,7 @@ describe('perf-budget-cli integration', () => {
   });
 
   it('exits 1 when sizeBytes <= budget fails', async () => {
-    const file = writeOvoRequest('large-fail.ovo', {
+    const file = writeOvoRequest('large-fail.reqdock', {
       name: 'LargeBudgetFail',
       method: 'GET',
       url: `${baseUrl}/large`,

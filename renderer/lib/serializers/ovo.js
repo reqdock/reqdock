@@ -47,7 +47,7 @@
 
   function serializeRequest(item) {
     const clean = {
-      kind: 'ovo-frito-request',
+      kind: 'reqdock-request',
       version: 1,
       id: item.id,
       name: item.name || 'Sem Nome',
@@ -80,7 +80,7 @@
 
   function parseRequest(rawText) {
     const obj = JSON.parse(rawText);
-    if (!obj || typeof obj !== 'object') throw new Error('Arquivo .ovo inválido');
+    if (!obj || typeof obj !== 'object') throw new Error('Arquivo .reqdock inválido');
     return {
       id: obj.id,
       name: obj.name || 'Sem Nome',
@@ -118,7 +118,7 @@
       secret: Boolean(v.secret)
     }));
     const clean = {
-      kind: 'ovo-frito-collection-meta',
+      kind: 'reqdock-collection-meta',
       version: 1,
       id: col.id,
       name: col.name,
@@ -139,12 +139,12 @@
 
   function parseCollectionMeta(rawText) {
     const obj = JSON.parse(rawText);
-    if (!obj || typeof obj !== 'object') throw new Error('collection.ovo inválido');
+    if (!obj || typeof obj !== 'object') throw new Error('collection.reqdock inválido');
     return obj;
   }
 
   return {
-    ext: '.ovo',
+    ext: '.reqdock',
     serializeRequest,
     parseRequest,
     serializeCollectionMeta,

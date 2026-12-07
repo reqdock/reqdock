@@ -54,7 +54,7 @@ describe('segredos não saem por tráfego externo nem pelos arquivos', () => {
     }
   });
 
-  it('collection.ovo não grava tokens da herança, mas mantém referências', () => {
+  it('collection.reqdock não grava tokens da herança, mas mantém referências', () => {
     const text = ovo.serializeCollectionMeta({
       id: 'c',
       name: 'c',

@@ -56,7 +56,7 @@ function renderSidebarCore() {
       <div class="s-mb-xs">Cliente HTTP local-first. Comece rápido:</div>
       <div class="s-d-flex s-dir-column s-gap-xs s-ai-center">
         <button class="btn-small" id="onboardNewCollection">+ Criar Collection</button>
-        <button class="btn-small" id="onboardImport">Importar (.ovo, cURL, OpenAPI)</button>
+        <button class="btn-small" id="onboardImport">Importar (.reqdock, cURL, OpenAPI)</button>
         <button class="btn-small" id="onboardBlankTab">＋ Nova aba em branco</button>
       </div>
       <div class="s-mt-xs s-fs-2xs s-op-7">Dica: pressione Ctrl+K para a paleta de comandos.</div>`;
@@ -283,7 +283,7 @@ function renderSidebarCore() {
       state.renamingCollectionId = col.id;
       renderSidebar();
     }));
-    menuPopover.appendChild(makeMenuBtn('download', 'Exportar .ovo', 'Exportar Collection no formato nativo .ovo (ReqDock)', () => exportCollectionAsOvo(col)));
+    menuPopover.appendChild(makeMenuBtn('download', 'Exportar .reqdock', 'Exportar Collection no formato nativo .reqdock (ReqDock)', () => exportCollectionAsOvo(col)));
     menuPopover.appendChild(makeMenuBtn('download', 'Exportar .http', 'Exportar Collection no formato .http (VS Code / JetBrains)', () => exportCollectionAsDotHttp(col)));
     menuPopover.appendChild(makeMenuBtn('upload', 'Exportar Postman', 'Exportar como Postman Collection v2.1 (.json)', () => exportCollectionAsPostmanV21(col)));
     menuPopover.appendChild(makeMenuBtn('trash', 'Excluir Collection', 'Excluir Collection', async () => {
@@ -379,9 +379,9 @@ function renderSidebarCore() {
 
       const expReqOvoBtn = document.createElement('button');
       expReqOvoBtn.className = 'tree-item-delete';
-      expReqOvoBtn.innerHTML = window.CDO?.icons?.svg?.('download', 13) || '.ovo';
-      expReqOvoBtn.setAttribute('aria-label', 'Exportar como .ovo');
-      expReqOvoBtn.title = 'Exportar esta Requisição como .ovo';
+      expReqOvoBtn.innerHTML = window.CDO?.icons?.svg?.('download', 13) || '.reqdock';
+      expReqOvoBtn.setAttribute('aria-label', 'Exportar como .reqdock');
+      expReqOvoBtn.title = 'Exportar esta Requisição como .reqdock';
       expReqOvoBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         exportRequestAsOvo(item);

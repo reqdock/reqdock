@@ -60,18 +60,26 @@ function createFolderSync({ storage }) {
     writtenHashes.set(path.resolve(filePath), sha256(content));
   }
 
+  // Migração: remove o arquivo .ovo legado que o .reqdock acabou de substituir.
+  function dropLegacy(filePath) {
+    const old = filePath.replace(/\.reqdock$/, '.ovo');
+    try { if (old !== filePath && fs.existsSync(old)) fs.unlinkSync(old); } catch {}
+  }
+
   function flushCollection(collection, dirPath) {
-    const metaPath = resolveSafePath(dirPath, 'collection.ovo');
+    const metaPath = resolveSafePath(dirPath, 'collection.reqdock');
     writeAtomic(metaPath, ovoSerializer.serializeCollectionMeta(collection), dirPath);
+    dropLegacy(metaPath);
 
     for (const item of collection.items || []) {
       const folderParts = String(item.folder || '')
         .split(/[\\/]/)
         .map((s) => s.trim())
         .filter((s) => s && s !== '.' && s !== '..');
-      const rel = path.join(...folderParts, `${slugify(item.name)}-${item.id.slice(-4)}.ovo`);
+      const rel = path.join(...folderParts, `${slugify(item.name)}-${item.id.slice(-4)}.reqdock`);
       const itemPath = resolveSafePath(dirPath, rel);
       writeAtomic(itemPath, ovoSerializer.serializeRequest(item), dirPath);
+      dropLegacy(itemPath);
     }
   }
 
@@ -89,7 +97,7 @@ function createFolderSync({ storage }) {
 
     let debounceTimer = null;
     const watcher = fs.watch(dirPath, { recursive: true }, (_eventType, filename) => {
-      if (!filename || !filename.endsWith('.ovo')) return;
+      if (!filename || !/\.(reqdock|ovo)$/.test(filename)) return;
       const fullPath = path.resolve(dirPath, filename);
       if (!fullPath.startsWith(path.resolve(dirPath) + path.sep)) return;
       try {
@@ -110,7 +118,7 @@ function createFolderSync({ storage }) {
           if (writtenHashes.get(fullPath) === hash) {
             return;
           }
-          if (path.basename(fullPath) === 'collection.ovo') {
+          if (['collection.reqdock', 'collection.ovo'].includes(path.basename(fullPath))) {
             ovoSerializer.parseCollectionMeta(content);
           } else {
             const parsed = ovoSerializer.parseRequest(content);

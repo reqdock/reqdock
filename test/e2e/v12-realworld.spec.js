@@ -106,7 +106,7 @@ test.describe('v1.2 Tier 4 — Real-World End-to-End Scenarios (E2E)', () => {
       await expect(detailsModal).toBeVisible({ timeout: 5000 });
       await detailsModal.locator('.modal-header button, button:has-text("✕"), button:has-text("Fechar")').first().click();
 
-      // 6. Send to Bug Report, enable PII mask, add XSS notes, download HTML & .ovo
+      // 6. Send to Bug Report, enable PII mask, add XSS notes, download HTML & .reqdock
       await banner.getByRole('button', { name: /Enviar p\/ Bug Report/i }).click();
       const bugModal = getVisibleBugReportModal(page);
       await expect(bugModal).toBeVisible({ timeout: 5000 });
@@ -128,13 +128,13 @@ test.describe('v1.2 Tier 4 — Real-World End-to-End Scenarios (E2E)', () => {
       expect(xssGlobal).toBeUndefined();
 
       const { text: ovoText } = await captureDownloadText(page, tmpDir, () =>
-        bugModal.getByRole('button', { name: /Baixar \.ovo Reproduzível/i }).click()
+        bugModal.getByRole('button', { name: /Baixar \.reqdock Reproduzível/i }).click()
       );
 
-      // 7. Drag-and-drop .ovo repro-pack onto fresh tab and re-Send
+      // 7. Drag-and-drop .reqdock repro-pack onto fresh tab and re-Send
       await bugModal.locator('.modal-header button, button:has-text("✕"), button:has-text("Fechar")').first().click();
       await page.click('#btnNewTab');
-      await dragAndDropFile(page, { name: 'incident.ovo', content: ovoText, mimeType: 'application/json' });
+      await dragAndDropFile(page, { name: 'incident.reqdock', content: ovoText, mimeType: 'application/json' });
       await expect(
         page.locator('#uiToastContainer .ui-toast')
           .filter({ hasText: 'Pacote de bug carregado — clique em Send para reexecutar' })
@@ -205,7 +205,7 @@ test.describe('v1.2 Tier 4 — Real-World End-to-End Scenarios (E2E)', () => {
       await expect(page.locator('#responseBodyPre')).toContainText('nextCursor', { timeout: 10000 });
       await expect(getDriftBanner(page)).toHaveCount(0);
 
-      // Export Collection to .http and .ovo from sidebar ⋯ menu
+      // Export Collection to .http and .reqdock from sidebar ⋯ menu
       const col = page.locator('.collection-group[data-col-id]')
         .filter({ hasText: 'List Items' })
         .filter({ has: page.locator('button[aria-label^="Mais ações"]') })
@@ -221,7 +221,7 @@ test.describe('v1.2 Tier 4 — Real-World End-to-End Scenarios (E2E)', () => {
 
       await col.locator('button[aria-label^="Mais ações"]').click();
       const { text: exportedOvo } = await captureDownloadText(page, tmpDir, () =>
-        col.locator('.cdo-menu-popover:not(.hidden)').getByRole('button', { name: /Exportar \.ovo/i }).click()
+        col.locator('.cdo-menu-popover:not(.hidden)').getByRole('button', { name: /Exportar \.reqdock/i }).click()
       );
       expect(exportedOvo).not.toContain('ci-secret-xyz');
       const ovoDoc = JSON.parse(exportedOvo);
@@ -319,7 +319,7 @@ test.describe('v1.2 Tier 4 — Real-World End-to-End Scenarios (E2E)', () => {
       expect(md).not.toContain(signedJwt);
 
       const { text: ovoText } = await captureDownloadText(page, tmpDir, () =>
-        modal.getByRole('button', { name: /Baixar \.ovo Reproduzível/i }).click()
+        modal.getByRole('button', { name: /Baixar \.reqdock Reproduzível/i }).click()
       );
       const ovoDoc = JSON.parse(ovoText);
       expect(ovoDoc.type).toBe('repro-pack');
@@ -394,7 +394,7 @@ test.describe('v1.2 Tier 4 — Real-World End-to-End Scenarios (E2E)', () => {
     }
   });
 
-  test('E2E-T4-05: Legacy v1.1 .ovo Migration & Mixed-Format Roundtrip', async () => {
+  test('E2E-T4-05: Legacy v1.1 .reqdock Migration & Mixed-Format Roundtrip', async () => {
     let step = 1;
     const app = await launchApp({
       handler: (req, res) => {
@@ -411,7 +411,7 @@ test.describe('v1.2 Tier 4 — Real-World End-to-End Scenarios (E2E)', () => {
     try {
       const { page, baseUrl, tmpDir } = app;
       const legacyCol = JSON.stringify({
-        format: 'ovo-frito/v1',
+        format: 'reqdock/v1',
         type: 'collection',
         exportedAt: '2025-12-01T00:00:00.000Z',
         collection: {
@@ -447,7 +447,7 @@ test.describe('v1.2 Tier 4 — Real-World End-to-End Scenarios (E2E)', () => {
       await expect(banner).toBeVisible({ timeout: 5000 });
       await banner.getByRole('button', { name: /Aceitar Novo Formato/i }).click();
 
-      // Export Collection to .http and .ovo
+      // Export Collection to .http and .reqdock
       const col = page.locator('.collection-group[data-col-id]')
         .filter({ hasText: 'LegacyMigrationCol' })
         .filter({ has: page.locator('button[aria-label^="Mais ações"]') })
@@ -460,14 +460,14 @@ test.describe('v1.2 Tier 4 — Real-World End-to-End Scenarios (E2E)', () => {
 
       await col.locator('button[aria-label^="Mais ações"]').click();
       const { text: ovoText } = await captureDownloadText(page, tmpDir, () =>
-        col.locator('.cdo-menu-popover:not(.hidden)').getByRole('button', { name: /Exportar \.ovo/i }).click()
+        col.locator('.cdo-menu-popover:not(.hidden)').getByRole('button', { name: /Exportar \.reqdock/i }).click()
       );
       const parsedOvo = JSON.parse(ovoText);
       expect(parsedOvo.collection.items[0].learnedSchemaIr).toBeTruthy();
 
-      // Re-import single request .ovo and detect breaking field_removed on step 3
+      // Re-import single request .reqdock and detect breaking field_removed on step 3
       const singleReqOvo = JSON.stringify({
-        format: 'ovo-frito/v1',
+        format: 'reqdock/v1',
         type: 'request',
         request: parsedOvo.collection.items[0]
       });

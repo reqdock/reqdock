@@ -180,9 +180,9 @@ describe('security-hardening: folder-sync', () => {
   });
 
   it('resolveSafePath blocks traversal outside the sync root', () => {
-    assert.throws(() => resolveSafePath(syncDir, '../escape.ovo'), /PATH_TRAVERSAL|fora da pasta/i);
-    assert.throws(() => resolveSafePath(syncDir, 'sub/../../escape.ovo'), /PATH_TRAVERSAL|fora da pasta/i);
-    assert.equal(resolveSafePath(syncDir, 'ok/file.ovo'), path.join(path.resolve(syncDir), 'ok', 'file.ovo'));
+    assert.throws(() => resolveSafePath(syncDir, '../escape.reqdock'), /PATH_TRAVERSAL|fora da pasta/i);
+    assert.throws(() => resolveSafePath(syncDir, 'sub/../../escape.reqdock'), /PATH_TRAVERSAL|fora da pasta/i);
+    assert.equal(resolveSafePath(syncDir, 'ok/file.reqdock'), path.join(path.resolve(syncDir), 'ok', 'file.reqdock'));
   });
 
   it('flushCollection sanitizes ../ folder segments', () => {
@@ -195,7 +195,7 @@ describe('security-hardening: folder-sync', () => {
     ]);
     folderSync.flushCollection(storage.readStore('collections')[0], syncDir);
     assert.ok(!fs.existsSync(path.join(path.dirname(syncDir), 'outside')));
-    assert.ok(fs.existsSync(path.join(syncDir, 'collection.ovo')));
+    assert.ok(fs.existsSync(path.join(syncDir, 'collection.reqdock')));
   });
 
   it('rejects writes through symlinked directories', () => {

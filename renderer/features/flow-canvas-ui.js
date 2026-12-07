@@ -36,7 +36,7 @@
 
   function createDefaultFlow() {
     return {
-      kind: 'ovo-frito-flow',
+      kind: 'reqdock-flow',
       version: 1,
       id: `flow_${Date.now()}`,
       name: 'Novo Fluxo E2E',
@@ -60,14 +60,14 @@
     btn.type = 'button';
     btn.className = 'btn-secondary';
     btn.innerHTML = `${window.CDO?.icons?.svg?.('git-branch', 14) || ''} Flow Canvas`;
-    btn.title = 'Editor visual de fluxos E2E (.flow.ovo)';
+    btn.title = 'Editor visual de fluxos E2E (.flow.reqdock)';
     actions.appendChild(btn);
 
     document.body.insertAdjacentHTML('beforeend', `
       <div id="flowCanvasModal" class="modal-backdrop hidden">
         <div class="modal modal-large">
           <div class="modal-header">
-            <h3>Visual Flow Canvas (.flow.ovo)</h3>
+            <h3>Visual Flow Canvas (.flow.reqdock)</h3>
             <button id="btnCloseFlowCanvasModal" class="btn-icon" type="button" aria-label="Fechar">${window.CDO?.icons?.svg?.('x') || ''}</button>
           </div>
           <div class="modal-body">
@@ -80,9 +80,9 @@
               <button id="btnFlowAddSql" class="btn-small" type="button">+ SQL Assert</button>
               <span class="s-flex-1"></span>
               <button id="btnFlowRun" class="btn-send s-h-30" type="button">Executar</button>
-              <button id="btnFlowExport" class="btn-small" type="button">${window.CDO?.icons?.svg?.('download') || ''} Exportar .flow.ovo</button>
-              <button id="btnFlowImport" class="btn-small" type="button">Importar .flow.ovo</button>
-              <input id="flowImportFileInput" type="file" accept=".flow.ovo,.json" class="hidden" />
+              <button id="btnFlowExport" class="btn-small" type="button">${window.CDO?.icons?.svg?.('download') || ''} Exportar .flow.reqdock</button>
+              <button id="btnFlowImport" class="btn-small" type="button">Importar .flow.reqdock</button>
+              <input id="flowImportFileInput" type="file" accept=".flow.reqdock,.flow.ovo,.json" class="hidden" />
             </div>
             <div class="flow-workspace">
               <div id="flowCanvasWrap" class="flow-canvas-wrap">
@@ -427,10 +427,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${(flowDoc.name || flowDoc.id || 'flow').toLowerCase().replace(/[^a-z0-9_-]+/g, '-')}.flow.ovo`;
+      a.download = `${(flowDoc.name || flowDoc.id || 'flow').toLowerCase().replace(/[^a-z0-9_-]+/g, '-')}.flow.reqdock`;
       a.click();
       URL.revokeObjectURL(url);
-      toast('Fluxo exportado (.flow.ovo).', 'success');
+      toast('Fluxo exportado (.flow.reqdock).', 'success');
     };
 
     document.getElementById('btnFlowImport').onclick = () => importInput.click();
@@ -440,7 +440,7 @@
       try {
         const parsed = JSON.parse(await file.text());
         if (!parsed || !Array.isArray(parsed.nodes) || !Array.isArray(parsed.edges)) {
-          throw new Error('Formato .flow.ovo inválido.');
+          throw new Error('Formato .flow.reqdock inválido.');
         }
         flowDoc = parsed;
         nodeStatuses = {};

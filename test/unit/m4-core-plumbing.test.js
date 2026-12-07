@@ -258,7 +258,7 @@ describe('F-03 learnedSchemaIr persistence across core modules', () => {
 
     // Array or legacy omitted learnedSchemaIr normalizes to null
     const colParsed = importer.parseOvoFile(JSON.stringify({
-      format: 'ovo-frito/v1',
+      format: 'reqdock/v1',
       type: 'collection',
       collection: {
         name: 'C',
@@ -274,7 +274,7 @@ describe('F-03 learnedSchemaIr persistence across core modules', () => {
     assert.equal(colParsed.collection.items[2].learnedSchemaIr, null);
 
     const wsParsed = importer.parseOvoFile(JSON.stringify({
-      format: 'ovo-frito/v1',
+      format: 'reqdock/v1',
       type: 'workspace',
       collections: [{ name: 'W', items: [{ name: 'Bad', learnedSchemaIr: ['x'] }] }]
     }));
@@ -354,14 +354,14 @@ describe('F-02 repro-pack import, sanitization & Ctrl+Shift+B shortcut', () => {
 
   it('importer.parseOvoFile imports type repro-pack with array or object testResults and rejects invalid request', () => {
     const invalid = importer.parseOvoFile(JSON.stringify({
-      format: 'ovo-frito/v1',
+      format: 'reqdock/v1',
       type: 'repro-pack',
       request: null
     }));
     assert.equal(invalid, null);
 
     const reproArrayTests = {
-      format: 'ovo-frito/v1',
+      format: 'reqdock/v1',
       type: 'repro-pack',
       exportedAt: '2026-11-28T03:00:00.000Z',
       environmentLabel: 'Staging',
@@ -489,7 +489,7 @@ describe('F-02 repro-pack import, sanitization & Ctrl+Shift+B shortcut', () => {
   });
 });
 
-describe('M4 Remediation: .ovo & .http secret scrubbing and repro-pack normalization', () => {
+describe('M4 Remediation: .reqdock & .http secret scrubbing and repro-pack normalization', () => {
   const coreState = require('../../renderer/core/state');
   const coreTabs = require('../../renderer/core/tabs');
   const coreReqEditor = require('../../renderer/core/request-editor');
@@ -642,7 +642,7 @@ describe('M4 Remediation: .ovo & .http secret scrubbing and repro-pack normaliza
 
       for (const exportedText of [tabOvoText, colOvoText, wsOvoText]) {
         for (const needle of ['sk_live_SECRET_999', 'COL_SECRET_777', 'PROF_SECRET_999', 'raw-api-key-123', 'SECRET_COOKIE_111', 'sess_SECRET_222']) {
-          assert.equal(exportedText.includes(needle), false, `leaked ${needle} in .ovo export`);
+          assert.equal(exportedText.includes(needle), false, `leaked ${needle} in .reqdock export`);
         }
         assert.ok(exportedText.includes('{{vault.api_key}}'), 'must preserve {{vault.*}} template');
         assert.ok(exportedText.includes('{{col_secret}}'), 'must preserve {{var}} template');
@@ -702,7 +702,7 @@ describe('M4 Remediation: .ovo & .http secret scrubbing and repro-pack normaliza
 
   it('importer.parseOvoFile repro-pack normalizes explicit params: undefined and headers: undefined to []', () => {
     const res = importer.parseOvoFile(JSON.stringify({
-      format: 'ovo-frito/v1',
+      format: 'reqdock/v1',
       type: 'repro-pack',
       request: {
         id: 'old_req_id',
@@ -798,7 +798,7 @@ describe('M4 Remediation: .ovo & .http secret scrubbing and repro-pack normaliza
     }
   });
 
-  it('sanitizes response.redirectHops and item.baselineResponse in .ovo exports', () => {
+  it('sanitizes response.redirectHops and item.baselineResponse in .reqdock exports', () => {
     const prevState = globalThis.state;
     const dom = makeBlobDomHarness();
     try {

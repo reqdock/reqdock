@@ -63,7 +63,7 @@ function generateBruContent(tab) {
 
 
 /* ============================================================================
- * Formato Nativo ReqDock (.ovo) — Exportação e Importação 100% Local
+ * Formato Nativo ReqDock (.reqdock) — Exportação e Importação 100% Local
  * ============================================================================ */
 function isSecretLikeValue(value) {
   const s = String(value ?? '');
@@ -516,7 +516,7 @@ function generateOvoContent(tab) {
   const cleanUrl = secretRegex ? exporterRedactSecretsInText(tab.url || '', secretRegex) : (tab.url || '');
   const cleanAuth = exporterSanitizeAuthSecrets(tab.auth || { type: 'none' }, secretRegex);
   const ovoDoc = {
-    format: 'ovo-frito/v1',
+    format: 'reqdock/v1',
     type: 'request',
     app: 'ReqDock — 100% Local-First API Client',
     exportedAt: new Date().toISOString(),
@@ -554,10 +554,10 @@ function exportRequestAsOvo(tab) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const slug = (tab.name || 'requisicao').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'requisicao';
-  a.download = `${slug}.ovo`;
+  a.download = `${slug}.reqdock`;
   a.click();
   URL.revokeObjectURL(a.href);
-  document.getElementById('statusMessage').textContent = `Arquivo nativo "${slug}.ovo" exportado com sucesso!`;
+  document.getElementById('statusMessage').textContent = `Arquivo nativo "${slug}.reqdock" exportado com sucesso!`;
 }
 
 
@@ -566,7 +566,7 @@ function exportCollectionAsOvo(col) {
   const secretValues = exporterCollectOvoSecretValues([col]);
   const secretRegex = exporterCompileSecretRegex(secretValues);
   const ovoCol = {
-    format: 'ovo-frito/v1',
+    format: 'reqdock/v1',
     type: 'collection',
     app: 'ReqDock — 100% Local-First API Client',
     exportedAt: new Date().toISOString(),
@@ -616,10 +616,10 @@ function exportCollectionAsOvo(col) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const slug = (col.name || 'collection').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'collection';
-  a.download = `${slug}.ovo`;
+  a.download = `${slug}.reqdock`;
   a.click();
   URL.revokeObjectURL(a.href);
-  document.getElementById('statusMessage').textContent = `Collection "${col.name}" exportada no formato nativo "${slug}.ovo"!`;
+  document.getElementById('statusMessage').textContent = `Collection "${col.name}" exportada no formato nativo "${slug}.reqdock"!`;
 }
 
 
@@ -628,7 +628,7 @@ function exportWorkspaceAsOvo() {
   const secretValues = exporterCollectOvoSecretValues(cols);
   const secretRegex = exporterCompileSecretRegex(secretValues);
   const ovoWorkspace = {
-    format: 'ovo-frito/v1',
+    format: 'reqdock/v1',
     type: 'workspace',
     app: 'ReqDock — 100% Local-First API Client',
     exportedAt: new Date().toISOString(),
@@ -692,10 +692,10 @@ function exportWorkspaceAsOvo() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const dateSlug = new Date().toISOString().slice(0, 10);
-  a.download = `reqdock-workspace-${dateSlug}.ovo`;
+  a.download = `reqdock-workspace-${dateSlug}.reqdock`;
   a.click();
   URL.revokeObjectURL(a.href);
-  document.getElementById('statusMessage').textContent = `Workspace completo exportado como "reqdock-workspace-${dateSlug}.ovo"!`;
+  document.getElementById('statusMessage').textContent = `Workspace completo exportado como "reqdock-workspace-${dateSlug}.reqdock"!`;
 }
 
 
@@ -786,7 +786,7 @@ function exportCollectionAsDotHttp(col) {
 
 
 /* ============================================================================
- * US-02: Gerador de Snippets de Código (Codegen) + Nativo .ovo
+ * US-02: Gerador de Snippets de Código (Codegen) + Nativo .reqdock
  * ============================================================================ */
 function generateCodeSnippet(tab, lang) {
   if (!tab) return '';

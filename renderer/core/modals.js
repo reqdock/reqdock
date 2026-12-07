@@ -540,7 +540,7 @@ function openCollectionConfigModal(col) {
 
   renderKeyValueTable('collectionVarsTable', col.variables, () => {}, {
     key: 'Variável da Collection (ex: service_prefix)',
-    value: 'Valor (viaja no arquivo .ovo da Collection)'
+    value: 'Valor (viaja no arquivo .reqdock da Collection)'
   });
 
   for (const [id, key] of [['colBudgetTimeMsInput', 'timeMs'], ['colBudgetTtfbMsInput', 'ttfbMs'], ['colBudgetSizeInput', 'sizeBytes']]) {
@@ -936,7 +936,7 @@ function initCompareProfileModal() {
     },
     {
       id: 'action.exportOvo',
-      title: 'Exportar Requisição Ativa como arquivo .ovo',
+      title: 'Exportar Requisição Ativa como arquivo .reqdock',
       category: 'Exportação Nativa',
       sub: 'Formato nativo ReqDock',
       run: safe(() => exportRequestAsOvo(getActiveTab()))

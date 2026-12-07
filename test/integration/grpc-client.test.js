@@ -150,10 +150,10 @@ describe('grpc client (FUT-11)', () => {
     assert.match((await client.invoke(cfg)).body, /"r"/);
   });
 
-  it('CLI runs a unary request with a proto path relative to the .ovo', async () => {
+  it('CLI runs a unary request with a proto path relative to the .reqdock', async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ovo-grpc-'));
     fs.copyFileSync(PROTO, path.join(dir, 'echo.proto'));
-    fs.writeFileSync(path.join(dir, 'r.ovo'), JSON.stringify({
+    fs.writeFileSync(path.join(dir, 'r.reqdock'), JSON.stringify({
       type: 'request',
       request: {
         name: 'say', protocol: 'grpc', url,
@@ -162,7 +162,7 @@ describe('grpc client (FUT-11)', () => {
       }
     }));
     const out = await new Promise((resolve) => {
-      execFile(process.execPath, [path.join(__dirname, '../../cli.js'), 'run', path.join(dir, 'r.ovo'), '--var', 'who=ana'], (err, stdout, stderr) =>
+      execFile(process.execPath, [path.join(__dirname, '../../cli.js'), 'run', path.join(dir, 'r.reqdock'), '--var', 'who=ana'], (err, stdout, stderr) =>
         resolve({ code: err ? err.code : 0, stdout, stderr }));
     });
     assert.equal(out.code, 0, out.stderr + out.stdout);

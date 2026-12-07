@@ -10,7 +10,7 @@ const { createCliRunner, toJUnit } = require('../../main/cli-runner');
 const { createDbEngine } = require('../../main/db-engine');
 
 describe('flow-cli integration (F-09)', () => {
-  it('executes a real .flow.ovo file against local HTTP server and SQLite :memory: and produces JUnit XML', async () => {
+  it('executes a real .flow.reqdock file against local HTTP server and SQLite :memory: and produces JUnit XML', async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdo-flowcli-'));
     const dbEngine = createDbEngine({ dataDir: tmpDir });
     const conn = { enabled: true, client: 'sqlite', filename: ':memory:' };
@@ -46,7 +46,7 @@ describe('flow-cli integration (F-09)', () => {
 
     try {
       const flowDoc = {
-        kind: 'ovo-frito-flow',
+        kind: 'reqdock-flow',
         version: 1,
         id: 'flow_test',
         name: 'CheckoutFlow',
@@ -87,7 +87,7 @@ describe('flow-cli integration (F-09)', () => {
         ]
       };
 
-      const flowFile = path.join(tmpDir, 'checkout.flow.ovo');
+      const flowFile = path.join(tmpDir, 'checkout.flow.reqdock');
       fs.writeFileSync(flowFile, JSON.stringify(flowDoc, null, 2));
 
       const runner = createCliRunner({ dataDir: tmpDir, database: conn, dbEngine });

@@ -225,7 +225,7 @@ async function openBugReportModalFromMenu(page) {
 
 function getVisibleBugReportModal(page) {
   return page.locator('.modal-backdrop:not(.hidden) .modal').filter({
-    hasText: /Baixar \.ovo Reproduzível|Reportar Bug/i
+    hasText: /Baixar \.reqdock Reproduzível|Reportar Bug/i
   }).first();
 }
 

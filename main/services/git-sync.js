@@ -380,7 +380,7 @@ function createGitSync({ storage, vault, folderSync, syncDirs, gitRunner, dataDi
       const res = await git(repo, ['reset', '--hard', `origin/${repo.branch}`], { cwd: repoPath(repo) });
       if (!res.ok) return { ok: false, code: 'GIT_ERROR', message: gitRunner.redact(res.stderr || res.message, res._secrets) };
       upsertRepo({ ...repo, lastSyncStatus: 'ok' });
-      // watcher do folder-sync reimporta os .ovo atualizados
+      // watcher do folder-sync reimporta os .reqdock atualizados
       emit('pm:git:synced', { repoId, ok: true });
       return { ok: true };
     }

@@ -51,7 +51,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
       await expect(piiCheckbox).not.toBeChecked();
       await expect(modal.getByRole('button', { name: /Copiar Markdown/i })).toBeVisible();
       await expect(modal.getByRole('button', { name: /Baixar HTML Offline/i })).toBeVisible();
-      await expect(modal.getByRole('button', { name: /Baixar \.ovo Reproduzível/i })).toBeVisible();
+      await expect(modal.getByRole('button', { name: /Baixar \.reqdock Reproduzível/i })).toBeVisible();
     } finally {
       await app.close();
     }
@@ -153,7 +153,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
     }
   });
 
-  test('E2E-T1-F02-05: download .ovo repro-pack and validate schema + header redaction', async () => {
+  test('E2E-T1-F02-05: download .reqdock repro-pack and validate schema + header redaction', async () => {
     const app = await launchApp({
       handler: (req, res) => {
         res.writeHead(500, {
@@ -177,12 +177,12 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
 
       const modal = await openBugReportModalFromMenu(page);
       const { filename, text } = await captureDownloadText(page, tmpDir, () =>
-        modal.getByRole('button', { name: /Baixar \.ovo Reproduzível/i }).click()
+        modal.getByRole('button', { name: /Baixar \.reqdock Reproduzível/i }).click()
       );
 
-      expect(filename).toMatch(/\.ovo(\.json)?$/i);
+      expect(filename).toMatch(/\.reqdock(\.json)?$/i);
       const doc = JSON.parse(text);
-      expect(doc.format).toBe('ovo-frito/v1');
+      expect(doc.format).toBe('reqdock/v1');
       expect(doc.type).toBe('repro-pack');
       expect(doc.request).toBeTruthy();
       expect(doc.capturedExecution).toBeTruthy();
@@ -201,7 +201,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
     }
   });
 
-  test('E2E-T1-F02-06: import and drag-and-drop .ovo repro-pack restores request, execution, and re-Send works', async () => {
+  test('E2E-T1-F02-06: import and drag-and-drop .reqdock repro-pack restores request, execution, and re-Send works', async () => {
     let hitCount = 0;
     const app = await launchApp({
       handler: (req, res) => {
@@ -213,7 +213,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
     try {
       const { page, baseUrl, tmpDir } = app;
       const reproPack = {
-        format: 'ovo-frito/v1',
+        format: 'reqdock/v1',
         type: 'repro-pack',
         exportedAt: new Date().toISOString(),
         environmentLabel: 'Staging',
@@ -246,7 +246,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
 
       const reproJson = JSON.stringify(reproPack, null, 2);
       await dragAndDropFile(page, {
-        name: 'bug-repro.ovo',
+        name: 'bug-repro.reqdock',
         content: reproJson,
         mimeType: 'application/json'
       });
@@ -269,7 +269,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
       expect(hitCount).toBe(1);
 
       // Also verify #importModal file input upload restores repro-pack
-      const reproPath = path.join(tmpDir, 'repro-upload.ovo');
+      const reproPath = path.join(tmpDir, 'repro-upload.reqdock');
       fs.writeFileSync(reproPath, reproJson, 'utf8');
       await page.click('#btnNewTab');
       await openImportModalAndUploadFile(page, reproPath);
@@ -317,7 +317,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
     }
   });
 
-  test('E2E-T2-F02-02: secret:true profile variables and sensitive headers are redacted across MD and .ovo', async () => {
+  test('E2E-T2-F02-02: secret:true profile variables and sensitive headers are redacted across MD and .reqdock', async () => {
     const app = await launchApp({
       handler: (req, res) => {
         let body = '';
@@ -359,7 +359,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
       const md = await readOsClipboard(electronApp);
 
       const { text: ovoText } = await captureDownloadText(page, tmpDir, () =>
-        modal.getByRole('button', { name: /Baixar \.ovo Reproduzível/i }).click()
+        modal.getByRole('button', { name: /Baixar \.reqdock Reproduzível/i }).click()
       );
 
       for (const output of [md, ovoText]) {
@@ -424,7 +424,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
     }
   });
 
-  test('E2E-T2-F02-04: body truncation boundaries (256 KB Markdown vs 2 MB .ovo)', async () => {
+  test('E2E-T2-F02-04: body truncation boundaries (256 KB Markdown vs 2 MB .reqdock)', async () => {
     let payloadMode = '300k';
     const app = await launchApp({
       handler: (req, res) => {
@@ -452,7 +452,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
       expect(md).not.toContain('END_MARKER_300K');
 
       const { text: ovo300k } = await captureDownloadText(page, tmpDir, () =>
-        modal.getByRole('button', { name: /Baixar \.ovo Reproduzível/i }).click()
+        modal.getByRole('button', { name: /Baixar \.reqdock Reproduzível/i }).click()
       );
       expect(ovo300k).toContain('END_MARKER_300K');
       await closeVisibleBugReportModal(page);
@@ -462,7 +462,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
       await expect(page.locator('#responseMeta')).toContainText('200', { timeout: 15000 });
       const modal2 = await openBugReportModalFromMenu(page);
       const { text: ovo2m } = await captureDownloadText(page, tmpDir, () =>
-        modal2.getByRole('button', { name: /Baixar \.ovo Reproduzível/i }).click()
+        modal2.getByRole('button', { name: /Baixar \.reqdock Reproduzível/i }).click()
       );
       const doc2m = JSON.parse(ovo2m);
       expect(doc2m.capturedExecution.responseBody.length).toBeLessThanOrEqual(2 * 1024 * 1024 + 256);
@@ -472,7 +472,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
     }
   });
 
-  test('E2E-T2-F02-05: Ctrl+Shift+B with no response and invalid .ovo import fail safely', async () => {
+  test('E2E-T2-F02-05: Ctrl+Shift+B with no response and invalid .reqdock import fail safely', async () => {
     const app = await launchApp();
     try {
       const { page } = app;
@@ -484,7 +484,7 @@ test.describe('F-02 — Bug Report Pack Sanitizado (E2E)', () => {
       ).toBeVisible({ timeout: 5000 });
       await expect(getVisibleBugReportModal(page)).toHaveCount(0);
 
-      await openImportModalAndConfirmText(page, '{"format":"ovo-frito/v1","type":"repro-pack","request":null');
+      await openImportModalAndConfirmText(page, '{"format":"reqdock/v1","type":"repro-pack","request":null');
       await expect(page.locator('#importModal')).toBeVisible();
       await expect(
         page.locator('#statusMessage, #uiToastContainer .ui-toast')

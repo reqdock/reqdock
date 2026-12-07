@@ -33,7 +33,7 @@
     btn.type = 'button';
     btn.className = 'btn-secondary';
     btn.innerHTML = `${window.CDO?.icons?.svg?.('refresh') || ''} Sync`;
-    btn.title = isElectron() ? 'Sincronizar Collection com pasta .ovo no disco' : 'Disponível apenas no app Electron';
+    btn.title = isElectron() ? 'Sincronizar Collection com pasta .reqdock no disco' : 'Disponível apenas no app Electron';
     if (!isElectron()) btn.disabled = true;
     actions.appendChild(btn);
 
@@ -41,7 +41,7 @@
       <div id="folderSyncModal" class="modal-backdrop hidden">
         <div class="modal modal-large">
           <div class="modal-header">
-            <h3>Live Folder Sync (.ovo)</h3>
+            <h3>Live Folder Sync (.reqdock)</h3>
             <button id="btnCloseSyncModal" class="btn-icon" aria-label="Fechar">${window.CDO?.icons?.svg?.('x') || ''}</button>
           </div>
           <div class="modal-body">
@@ -60,7 +60,7 @@
                 <button id="btnSyncStatus" class="btn-small">${window.CDO?.icons?.svg?.('refresh') || ''} Status</button>
               </div>
               <div class="s-fs-xs s-c-secondary s-mt-xs">
-                Um arquivo <code>.ovo</code> por request + <code>collection.ovo</code>. Variáveis secretas são exportadas sem valor. Edições externas na pasta atualizam a Collection.
+                Um arquivo <code>.reqdock</code> por request + <code>collection.reqdock</code>. Variáveis secretas são exportadas sem valor. Edições externas na pasta atualizam a Collection.
               </div>
             </div>
             <div id="syncStatusBox" class="chain-box s-mt-xs">

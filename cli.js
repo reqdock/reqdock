@@ -9,7 +9,7 @@ const { toHtml } = require('./main/cli-report-html');
 
 function usage() {
   return `Uso:
-  reqdock run <arquivo.ovo|pasta-com-.ovo> [opções]
+  reqdock run <arquivo.reqdock|pasta-com-.reqdock> [opções]
 
 Opções:
   --var KEY=VALUE        Variável extra (repetível)

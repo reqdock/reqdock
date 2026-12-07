@@ -112,7 +112,7 @@ describe('redirects, dynamic mock, and backup integration (U-23, U-27, FUT-09)',
       ]);
 
       const bak = exportBackup({ storage: ctxA.storage, dataDir: dirA });
-      assert.equal(bak.format, 'ovo-frito-backup/v1');
+      assert.equal(bak.format, 'reqdock-backup/v1');
       assert.equal(bak.collections[0].auth.token, '');
       assert.equal(bak.collections[0].variables[0].value, '');
       assert.ok(bak.vaultEncrypted);

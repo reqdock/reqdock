@@ -1135,7 +1135,7 @@
     const consoleLogs = sanitizeConsoleLogs(t.scriptConsoleLogs || t.consoleLogs || [], scrub);
 
     return {
-      format: 'ovo-frito/v1',
+      format: 'reqdock/v1',
       type: 'repro-pack',
       exportedAt: typeof now === 'function' ? now() : new Date().toISOString(),
       environmentLabel: String(environmentLabel || ''),
@@ -1576,7 +1576,7 @@
     const src = reproPack && typeof reproPack === 'object' ? reproPack : {};
     const cloned = cloneSafe(src) || {};
     const out = {
-      format: 'ovo-frito/v1',
+      format: 'reqdock/v1',
       type: 'repro-pack',
       exportedAt: cloned.exportedAt || new Date().toISOString(),
       environmentLabel: String(cloned.environmentLabel || ''),
