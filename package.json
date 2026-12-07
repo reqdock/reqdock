@@ -39,16 +39,18 @@
         "nsis",
         "portable"
       ],
-      "icon": "renderer/android-chrome-512x512.png"
+      "icon": "renderer/reqdock.ico"
     },
     "linux": {
       "target": [
         "AppImage",
         "deb"
-      ]
+      ],
+      "icon": "renderer/android-chrome-512x512.png"
     },
     "mac": {
-      "target": "dmg"
+      "target": "dmg",
+      "icon": "renderer/android-chrome-512x512.png"
     }
   },
   "dependencies": {

@@ -1,26 +1,26 @@
-/* Hallmark · tokens · theme: brand (gema do ovo) · OKLCH */
+/* Hallmark · tokens · theme: ReqDock (ciano + cobalto) · OKLCH */
 :root,
 [data-theme="dark"],
 .dark {
   color-scheme: dark;
 
-  --color-paper: oklch(17% 0.006 75);
-  --color-paper-2: oklch(20.5% 0.008 75);
-  --color-paper-3: oklch(24.5% 0.01 75);
-  --color-paper-4: oklch(29% 0.012 75);
-  --color-popover: oklch(22.5% 0.009 75);
-  --color-code: oklch(14.5% 0.005 75);
-  --color-rule: oklch(30% 0.012 75);
-  --color-rule-strong: oklch(53% 0.015 75);
-  --color-ink: oklch(95% 0.008 85);
-  --color-ink-2: oklch(77% 0.015 80);
-  --color-muted: oklch(69% 0.015 80);
+  --color-paper: oklch(16% 0.025 265);
+  --color-paper-2: oklch(19% 0.035 265);
+  --color-paper-3: oklch(23% 0.045 265);
+  --color-paper-4: oklch(28% 0.045 262);
+  --color-popover: oklch(21% 0.04 265);
+  --color-code: oklch(13.5% 0.025 265);
+  --color-rule: oklch(28% 0.04 255);
+  --color-rule-strong: oklch(52% 0.045 255);
+  --color-ink: oklch(97% 0.005 250);
+  --color-ink-2: oklch(80% 0.02 255);
+  --color-muted: oklch(71% 0.03 255);
 
-  --color-accent: oklch(79% 0.16 72);
-  --color-accent-hover: oklch(84% 0.15 78);
-  --color-accent-ink: oklch(22% 0.04 70);
-  --color-accent-text: oklch(81% 0.15 75);
-  --color-focus: oklch(86% 0.14 85);
+  --color-accent: oklch(80% 0.13 205);
+  --color-accent-hover: oklch(85% 0.12 205);
+  --color-accent-ink: oklch(20% 0.05 250);
+  --color-accent-text: oklch(80% 0.13 205);
+  --color-focus: oklch(70% 0.17 255);
 
   --color-success: oklch(76% 0.15 160);
   --color-warning: oklch(80% 0.15 70);
@@ -31,30 +31,30 @@
   --color-danger-fill-hover: oklch(43% 0.16 27);
   --color-danger-ink: oklch(97% 0.012 25);
 
-  --color-scrim: oklch(8% 0.005 75 / 0.72);
-  --color-shadow: oklch(5% 0.005 75 / 0.5);
+  --color-scrim: oklch(8% 0.03 265 / 0.72);
+  --color-shadow: oklch(5% 0.03 265 / 0.5);
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  --color-paper: oklch(99% 0.004 85);
-  --color-paper-2: oklch(97% 0.008 85);
-  --color-paper-3: oklch(94.5% 0.012 85);
-  --color-paper-4: oklch(91% 0.016 85);
-  --color-popover: oklch(99.5% 0.003 85);
-  --color-code: oklch(97.8% 0.006 85);
-  --color-rule: oklch(88.5% 0.014 85);
-  --color-rule-strong: oklch(62% 0.015 80);
-  --color-ink: oklch(23% 0.015 70);
-  --color-ink-2: oklch(41% 0.017 70);
-  --color-muted: oklch(48% 0.017 70);
+  --color-paper: oklch(98.5% 0.004 250);
+  --color-paper-2: oklch(96% 0.008 250);
+  --color-paper-3: oklch(93% 0.013 252);
+  --color-paper-4: oklch(89.5% 0.018 254);
+  --color-popover: oklch(99.5% 0.003 250);
+  --color-code: oklch(97% 0.007 250);
+  --color-rule: oklch(92% 0.012 252);
+  --color-rule-strong: oklch(62% 0.03 255);
+  --color-ink: oklch(23% 0.04 265);
+  --color-ink-2: oklch(40% 0.04 258);
+  --color-muted: oklch(45% 0.04 255);
 
-  --color-accent: oklch(79% 0.16 72);
-  --color-accent-hover: oklch(74% 0.16 68);
-  --color-accent-ink: oklch(22% 0.04 70);
-  --color-accent-text: oklch(50% 0.115 62);
-  --color-focus: oklch(55% 0.13 62);
+  --color-accent: oklch(55% 0.22 263);
+  --color-accent-hover: oklch(48% 0.22 264);
+  --color-accent-ink: oklch(99% 0.005 250);
+  --color-accent-text: oklch(52% 0.2 263);
+  --color-focus: oklch(62% 0.19 260);
 
   --color-success: oklch(45.5% 0.11 160);
   --color-warning: oklch(50% 0.115 62);
@@ -65,8 +65,8 @@
   --color-danger-fill-hover: oklch(43% 0.16 27);
   --color-danger-ink: oklch(97% 0.012 25);
 
-  --color-scrim: oklch(30% 0.01 75 / 0.4);
-  --color-shadow: oklch(30% 0.02 75 / 0.18);
+  --color-scrim: oklch(30% 0.03 265 / 0.4);
+  --color-shadow: oklch(30% 0.04 265 / 0.18);
 }
 
 /* Escalas e aliases. Os nomes antigos ficam: features e core os consomem. */
@@ -129,8 +129,8 @@
   --blue-btn: var(--color-accent);
   --blue-btn-hover: var(--color-accent-hover);
   --method-get: var(--color-success);
-  --method-post: var(--color-warning);
-  --method-put: var(--color-info);
+  --method-post: var(--color-accent-text);
+  --method-put: var(--color-warning);
   --method-patch: var(--color-violet);
   --method-delete: var(--color-error);
   --status-ok: var(--color-success);
