@@ -1,7 +1,7 @@
 {
   "name": "@reqdock/reqdock",
   "productName": "ReqDock — 100% Local-First API Client",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ReqDock — Cliente HTTP portátil 100% Local-First com exportação nativa .reqdock",
   "author": {
     "name": "cviniciusdr",
