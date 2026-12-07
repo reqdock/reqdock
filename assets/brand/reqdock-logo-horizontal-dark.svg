@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="ReqDock Logo Horizontal Dark">
+  <defs>
+    <linearGradient id="rdBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131D35"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="rdCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="rdBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="160" rx="24" fill="#0F172A"/>
+  <g transform="translate(24, 24) scale(0.21875)">
+    <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#rdBg)" stroke="#1E293B" stroke-width="10"/>
+    <path d="M98 152 H158 L254 256 L158 360 H98 C91 360 88 352 93 347 L177 256 L93 165 C88 160 91 152 98 152 Z" fill="url(#rdCyan)"/>
+    <path d="M184 152 H372 C400.7 152 424 175.3 424 204 V308 C424 336.7 400.7 360 372 360 H184 L234 306 H356 C362.6 306 368 300.6 368 294 V218 C368 211.4 362.6 206 356 206 H234 Z" fill="url(#rdBlue)"/>
+  </g>
+  <text x="160" y="84" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5" fill="#F8FAFC">Req<tspan fill="#22D3EE">Dock</tspan></text>
+  <text x="162" y="128" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" letter-spacing="0.4" fill="#94A3B8">100% Local-First API Client</text>
+</svg>

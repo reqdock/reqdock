@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/png/reqdock-logo-horizontal-dark.png">
+    <img alt="ReqDock" src="assets/brand/png/reqdock-logo-horizontal-light.png" width="320">
+  </picture>
+</p>
+
 # ReqDock
 
 Cliente de APIs que roda só no seu computador. Tem app desktop (Electron), versão web e linha de comando. Nada vai para a nuvem: os dados ficam em `./data/` e só saem quando você envia uma request.
@@ -26,7 +33,7 @@ npm.cmd run web      # versão no navegador: http://127.0.0.1:3456
 
 Dicas:
 - Colou um `curl` na URL? O app converte sozinho.
-- Para trazer coisas de fora, use **Workspace → Importar** ou arraste o arquivo para a janela. Aceita `.reqdock`, Postman, Bruno, OpenAPI e cURL.
+- Para trazer coisas de fora, use **Workspace → Importar** ou arraste o arquivo para a janela. Aceita `.reqdock`, Postman, Bruno, OpenAPI e cURL. Arquivos `.ovo` de versões antigas também abrem.
 
 ---
 

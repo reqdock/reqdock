@@ -12,8 +12,8 @@ function createMainWindow() {
     minWidth: 900,
     minHeight: 560,
     title: 'ReqDock — 100% Local-First API Client (.reqdock)',
-    icon: path.join(RENDERER_DIR, 'egg.png'),
-    backgroundColor: '#1C1C1C',
+    icon: path.join(RENDERER_DIR, 'android-chrome-512x512.png'),
+    backgroundColor: '#0B1120',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, '..', 'preload.js'),
