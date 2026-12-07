@@ -33,7 +33,7 @@ test('telas pós-v2: WebSocket, SSE, .env, filtro, Bulk e modais', async () => {
   const { port } = server.address();
   fs.writeFileSync(envFile, `V21_HOST=127.0.0.1:${port}\n`);
 
-  const env = { ...process.env, CDO_DATA_DIR: path.join(dir, 'data') };
+  const env = { ...process.env, REQDOCK_DATA_DIR: path.join(dir, 'data') };
   delete env.ELECTRON_RUN_AS_NODE;
   const app = await electron.launch({ args: [path.join(__dirname, '..', '..')], env });
   try {

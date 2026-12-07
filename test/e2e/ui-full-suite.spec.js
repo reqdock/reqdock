@@ -46,7 +46,7 @@ test('ui-full-suite: menus, toolbox, sidebar, editor, response e config', async 
   const { port } = server.address();
   const base = `http://127.0.0.1:${port}`;
 
-  const electronEnv = { ...process.env, CDO_DATA_DIR: tmpDir };
+  const electronEnv = { ...process.env, REQDOCK_DATA_DIR: tmpDir };
   delete electronEnv.ELECTRON_RUN_AS_NODE;
   const electronApp = await electron.launch({
     args: [path.join(__dirname, '..', '..')],

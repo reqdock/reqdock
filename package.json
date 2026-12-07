@@ -1,8 +1,8 @@
 {
-  "name": "ovo-frito",
-  "productName": "Ovo Frito — 100% Local-First API Client",
+  "name": "reqdock",
+  "productName": "ReqDock — 100% Local-First API Client",
   "version": "2.0.5",
-  "description": "Ovo Frito — Cliente HTTP portátil 100% Local-First com exportação nativa .ovo",
+  "description": "ReqDock — Cliente HTTP portátil 100% Local-First com exportação nativa .ovo",
   "author": {
     "name": "cviniciusdr",
     "email": "cviniciusdr@users.noreply.github.com"
@@ -13,7 +13,7 @@
   },
   "main": "main.js",
   "bin": {
-    "ovo-frito": "./cli.js"
+    "reqdock": "./cli.js"
   },
   "scripts": {
     "start": "electron .",
@@ -33,7 +33,7 @@
   },
   "build": {
     "appId": "cviniciusdr",
-    "productName": "Ovo Frito",
+    "productName": "ReqDock",
     "win": {
       "target": [
         "nsis",

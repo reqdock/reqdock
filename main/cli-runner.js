@@ -160,7 +160,7 @@ function loadRequests(targetPath) {
 function createCliRunner({ dataDir, variables = {}, database = null, dbEngine: externalDbEngine = null, timeoutMs = 30000, vaultPassword = null, seed = undefined } = {}) {
   const rng = seed !== undefined && seed !== null && seed !== '' ? createSeededRng(seed) : Math.random;
   const effectiveSeed = typeof rng.seed === 'number' ? rng.seed : null;
-  const resolvedDataDir = dataDir || fs.mkdtempSync(path.join(os.tmpdir(), 'ovo-frito-cli-'));
+  const resolvedDataDir = dataDir || fs.mkdtempSync(path.join(os.tmpdir(), 'reqdock-cli-'));
   const storage = createStorage({ dataDir: resolvedDataDir });
   storage.ensurePortableDataDir();
   const cookieJar = createCookieJar(storage);
@@ -731,7 +731,7 @@ function createCliRunner({ dataDir, variables = {}, database = null, dbEngine: e
   };
 }
 
-function toJUnit(results, suiteName = 'ovo-frito') {
+function toJUnit(results, suiteName = 'reqdock') {
   const cases = results
     .map((r) => {
       const name = `${r.iteration ? `#${r.iteration} ` : ''}${r.method || 'REQ'} ${r.name || r.url || ''}`.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

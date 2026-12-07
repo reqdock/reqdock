@@ -7,7 +7,7 @@ const path = require('node:path');
 
 test('criar pasta e subpasta na sidebar atualiza o visual imediatamente sem clicar fora', async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdo-e2e-folder-'));
-  const electronEnv = { ...process.env, CDO_DATA_DIR: tmpDir };
+  const electronEnv = { ...process.env, REQDOCK_DATA_DIR: tmpDir };
   delete electronEnv.ELECTRON_RUN_AS_NODE;
   const electronApp = await electron.launch({
     args: [path.join(__dirname, '..', '..')],

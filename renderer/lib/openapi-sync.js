@@ -141,7 +141,7 @@
     }
     const doc = {
       openapi: '3.0.3',
-      info: { title: collection?.name || 'Ovo Frito API', version: '1.0.0' },
+      info: { title: collection?.name || 'ReqDock API', version: '1.0.0' },
       paths
     };
     if (format === 'json') return JSON.stringify(doc, null, 2);

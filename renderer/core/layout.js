@@ -2015,7 +2015,7 @@ async function init() {
     delete ta.dataset.importFileName;
     if (!raw) return;
 
-    // 0. Arquivo Nativo .ovo (Ovo Frito: Request, Collection, Workspace ou Repro Pack)
+    // 0. Arquivo Nativo .ovo (ReqDock: Request, Collection, Workspace ou Repro Pack)
     const ovoParsed = parseOvoFile(raw);
     if (ovoParsed) {
       if (ovoParsed.kind === 'workspace') {

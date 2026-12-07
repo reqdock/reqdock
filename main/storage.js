@@ -82,7 +82,7 @@ function getDefaultProfiles() {
 
 function createStorage({ dataDir } = {}) {
   const resolvedDataDir = path.resolve(
-    dataDir || process.env.CDO_DATA_DIR || path.join(process.cwd(), 'data')
+    dataDir || process.env.REQDOCK_DATA_DIR || process.env.CDO_DATA_DIR || path.join(process.cwd(), 'data')
   );
 
   const files = {

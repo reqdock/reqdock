@@ -138,7 +138,7 @@
       emvField('52', '0000') +
       emvField('53', '986') +
       emvField('58', 'BR') +
-      emvField('59', 'CARRO DO OVO') +
+      emvField('59', 'REQDOCK') +
       emvField('60', 'SAO PAULO') +
       emvField('62', additional) +
       '6304';

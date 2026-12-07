@@ -938,7 +938,7 @@ function initCompareProfileModal() {
       id: 'action.exportOvo',
       title: 'Exportar Requisição Ativa como arquivo .ovo',
       category: 'Exportação Nativa',
-      sub: 'Formato nativo Ovo Frito',
+      sub: 'Formato nativo ReqDock',
       run: safe(() => exportRequestAsOvo(getActiveTab()))
     },
     {

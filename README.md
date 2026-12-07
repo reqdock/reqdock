@@ -1,4 +1,4 @@
-# Ovo Frito
+# ReqDock
 
 Cliente de APIs que roda só no seu computador. Tem app desktop (Electron), versão web e linha de comando. Nada vai para a nuvem: os dados ficam em `./data/` e só saem quando você envia uma request.
 
@@ -263,8 +263,8 @@ npm.cmd run dist
 ```
 
 Sai em `dist/`:
-- `Ovo Frito Setup <versão>.exe`: instalador
-- `Ovo Frito <versão>.exe`: versão portátil (cria `./data/` ao lado do `.exe`)
+- `ReqDock Setup <versão>.exe`: instalador
+- `ReqDock <versão>.exe`: versão portátil (cria `./data/` ao lado do `.exe`)
 - `win-unpacked/`: pasta sem instalar
 
 #### Linux e macOS
@@ -285,6 +285,6 @@ O app guarda tudo em `./data/`, ao lado do executável:
 Para usar outra pasta (testes, vários usuários):
 
 ```powershell
-$env:CDO_DATA_DIR = "C:\caminho\data"
+$env:REQDOCK_DATA_DIR = "C:\caminho\data"
 npm.cmd start
 ```

@@ -1,4 +1,4 @@
-# AGENTS.md — Ovo Frito
+# AGENTS.md — ReqDock
 
 Cliente HTTP local-first em Electron. Sem bundler, sem framework: scripts clássicos.
 

@@ -11,7 +11,7 @@ function createMainWindow() {
     height: 720,
     minWidth: 900,
     minHeight: 560,
-    title: 'Ovo Frito — 100% Local-First API Client (.ovo)',
+    title: 'ReqDock — 100% Local-First API Client (.ovo)',
     icon: path.join(RENDERER_DIR, 'egg.png'),
     backgroundColor: '#1C1C1C',
     autoHideMenuBar: true,

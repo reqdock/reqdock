@@ -52,7 +52,7 @@ function renderSidebarCore() {
     welcome.className = 'empty-hint';
     welcome.classList.add('s-p-md-xs', 's-ta-center');
     welcome.innerHTML = `
-      <div class="s-fs-xl s-mb-xs">Bem-vindo ao Ovo Frito</div>
+      <div class="s-fs-xl s-mb-xs">Bem-vindo ao ReqDock</div>
       <div class="s-mb-xs">Cliente HTTP local-first. Comece rápido:</div>
       <div class="s-d-flex s-dir-column s-gap-xs s-ai-center">
         <button class="btn-small" id="onboardNewCollection">+ Criar Collection</button>
@@ -283,7 +283,7 @@ function renderSidebarCore() {
       state.renamingCollectionId = col.id;
       renderSidebar();
     }));
-    menuPopover.appendChild(makeMenuBtn('download', 'Exportar .ovo', 'Exportar Collection no formato nativo .ovo (Ovo Frito)', () => exportCollectionAsOvo(col)));
+    menuPopover.appendChild(makeMenuBtn('download', 'Exportar .ovo', 'Exportar Collection no formato nativo .ovo (ReqDock)', () => exportCollectionAsOvo(col)));
     menuPopover.appendChild(makeMenuBtn('download', 'Exportar .http', 'Exportar Collection no formato .http (VS Code / JetBrains)', () => exportCollectionAsDotHttp(col)));
     menuPopover.appendChild(makeMenuBtn('upload', 'Exportar Postman', 'Exportar como Postman Collection v2.1 (.json)', () => exportCollectionAsPostmanV21(col)));
     menuPopover.appendChild(makeMenuBtn('trash', 'Excluir Collection', 'Excluir Collection', async () => {

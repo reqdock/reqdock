@@ -10,8 +10,8 @@ const { createAppContext } = require('./main/bootstrap');
 const { dispatchWebIpc } = require('./main/ipc/http-bridge');
 
 const PORT = Number(process.env.PORT || 3456);
-const DATA_DIR = process.env.CDO_DATA_DIR
-  ? path.resolve(process.env.CDO_DATA_DIR)
+const DATA_DIR = (process.env.REQDOCK_DATA_DIR || process.env.CDO_DATA_DIR)
+  ? path.resolve(process.env.REQDOCK_DATA_DIR || process.env.CDO_DATA_DIR)
   : path.join(__dirname, 'data');
 const RENDERER_DIR = path.join(__dirname, 'renderer');
 
@@ -137,5 +137,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Ovo Frito (100% Local-First) rodando em http://127.0.0.1:${PORT}`);
+  console.log(`ReqDock (100% Local-First) rodando em http://127.0.0.1:${PORT}`);
 });

@@ -16,10 +16,10 @@
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     const dateSlug = new Date().toISOString().slice(0, 10);
-    link.download = `ovo-frito-backup-${dateSlug}.ovo-backup`;
+    link.download = `reqdock-backup-${dateSlug}.ovo-backup`;
     link.click();
     URL.revokeObjectURL(link.href);
-    window.CDO?.toast?.show?.({ message: `Backup exportado: ovo-frito-backup-${dateSlug}.ovo-backup`, type: 'success' });
+    window.CDO?.toast?.show?.({ message: `Backup exportado: reqdock-backup-${dateSlug}.ovo-backup`, type: 'success' });
   }
 
   async function handleRestoreFile(file) {

@@ -343,7 +343,7 @@ function createGitSync({ storage, vault, folderSync, syncDirs, gitRunner, dataDi
     const diff = await git(repo, ['diff', '--cached', '--quiet', '--', rel], { cwd: root });
     if (!diff.ok) {
       const colName = col?.name || repo.collectionId;
-      const message = commitMessage || `Ovo Frito: atualiza ${colName} (${new Date().toISOString()})`;
+      const message = commitMessage || `ReqDock: atualiza ${colName} (${new Date().toISOString()})`;
       const authorArgs = [];
       if (repo.authorName) authorArgs.push('-c', `user.name=${repo.authorName}`);
       if (repo.authorEmail) authorArgs.push('-c', `user.email=${repo.authorEmail}`);

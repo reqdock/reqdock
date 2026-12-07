@@ -63,7 +63,7 @@ function generateBruContent(tab) {
 
 
 /* ============================================================================
- * Formato Nativo Ovo Frito (.ovo) — Exportação e Importação 100% Local
+ * Formato Nativo ReqDock (.ovo) — Exportação e Importação 100% Local
  * ============================================================================ */
 function isSecretLikeValue(value) {
   const s = String(value ?? '');
@@ -518,7 +518,7 @@ function generateOvoContent(tab) {
   const ovoDoc = {
     format: 'ovo-frito/v1',
     type: 'request',
-    app: 'Ovo Frito — 100% Local-First API Client',
+    app: 'ReqDock — 100% Local-First API Client',
     exportedAt: new Date().toISOString(),
     request: {
       name: tab.name || 'Requisição',
@@ -568,7 +568,7 @@ function exportCollectionAsOvo(col) {
   const ovoCol = {
     format: 'ovo-frito/v1',
     type: 'collection',
-    app: 'Ovo Frito — 100% Local-First API Client',
+    app: 'ReqDock — 100% Local-First API Client',
     exportedAt: new Date().toISOString(),
     collection: {
       id: col.id,
@@ -630,7 +630,7 @@ function exportWorkspaceAsOvo() {
   const ovoWorkspace = {
     format: 'ovo-frito/v1',
     type: 'workspace',
-    app: 'Ovo Frito — 100% Local-First API Client',
+    app: 'ReqDock — 100% Local-First API Client',
     exportedAt: new Date().toISOString(),
     collections: cols.map((col) => ({
       ...col,
@@ -692,10 +692,10 @@ function exportWorkspaceAsOvo() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   const dateSlug = new Date().toISOString().slice(0, 10);
-  a.download = `ovo-frito-workspace-${dateSlug}.ovo`;
+  a.download = `reqdock-workspace-${dateSlug}.ovo`;
   a.click();
   URL.revokeObjectURL(a.href);
-  document.getElementById('statusMessage').textContent = `Workspace completo exportado como "ovo-frito-workspace-${dateSlug}.ovo"!`;
+  document.getElementById('statusMessage').textContent = `Workspace completo exportado como "reqdock-workspace-${dateSlug}.ovo"!`;
 }
 
 

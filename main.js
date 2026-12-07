@@ -9,8 +9,8 @@ const BASE_DIR = app.isPackaged
   ? (process.env.PORTABLE_EXECUTABLE_DIR || path.dirname(app.getPath('exe')))
   : __dirname;
 
-const DATA_DIR = process.env.CDO_DATA_DIR
-  ? path.resolve(process.env.CDO_DATA_DIR)
+const DATA_DIR = (process.env.REQDOCK_DATA_DIR || process.env.CDO_DATA_DIR)
+  ? path.resolve(process.env.REQDOCK_DATA_DIR || process.env.CDO_DATA_DIR)
   : path.join(BASE_DIR, 'data');
 
 function ensurePortableUserData(dataDir) {
