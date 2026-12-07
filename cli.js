@@ -10,6 +10,8 @@ const { toHtml } = require('./main/cli-report-html');
 function usage() {
   return `Uso:
   reqdock run <arquivo.reqdock|pasta-com-.reqdock> [opções]
+  reqdock web [--port 3456] [--data-dir <pasta>] [--no-open]   Interface no navegador
+  reqdock app [--data-dir <pasta>]                              App desktop (precisa do Electron)
 
 Opções:
   --var KEY=VALUE        Variável extra (repetível)
@@ -61,6 +63,10 @@ function parseArgs(argv) {
       args.dataDir = argv[++i];
     } else if (a === '--vault-password-env') {
       args.vaultPasswordEnv = argv[++i];
+    } else if (a === '--port') {
+      args.port = argv[++i];
+    } else if (a === '--no-open') {
+      args.noOpen = true;
     } else if (a === '--help' || a === '-h') {
       args.help = true;
     } else {
@@ -82,8 +88,44 @@ function readEnvFile(filePath) {
   return out;
 }
 
+// Interface: web (navegador) e app (Electron). Dados ficam em ./data da pasta atual.
+function setDataDir(args) {
+  if (args.dataDir) process.env.REQDOCK_DATA_DIR = path.resolve(args.dataDir);
+  else if (!process.env.REQDOCK_DATA_DIR && !process.env.CDO_DATA_DIR) process.env.REQDOCK_DATA_DIR = path.join(process.cwd(), 'data');
+}
+
+function runWeb(args) {
+  const port = args.port === undefined ? 3456 : Number(args.port);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    process.stderr.write('Porta inválida. Use um número de 1 a 65535.\n');
+    process.exit(1);
+  }
+  process.env.PORT = String(port);
+  setDataDir(args);
+  require('./server-fallback');
+  if (!args.noOpen) {
+    const url = `http://127.0.0.1:${port}`;
+    const [cmd, cmdArgs] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]]
+      : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
+    try { require('node:child_process').spawn(cmd, cmdArgs, { stdio: 'ignore', detached: true }).on('error', () => {}).unref(); } catch {}
+  }
+}
+
+function runApp(args) {
+  let electronPath;
+  try { electronPath = require('electron'); } catch {
+    process.stderr.write('Electron não instalado. Instale com "npm i -g electron" ou baixe o instalador em https://github.com/reqdock/reqdock/releases. Para usar no navegador: reqdock web\n');
+    process.exit(1);
+  }
+  setDataDir(args);
+  const child = require('node:child_process').spawn(electronPath, [__dirname], { stdio: 'inherit' });
+  child.on('exit', (code) => process.exit(code ?? 0));
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  if (!args.help && args._[0] === 'web') return runWeb(args);
+  if (!args.help && args._[0] === 'app') return runApp(args);
   if (args.help || args._[0] !== 'run' || !args._[1]) {
     process.stdout.write(usage());
     process.exit(args.help ? 0 : 1);

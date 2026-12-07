@@ -157,6 +157,15 @@ O que cada ferramenta faz:
 node cli.js run ./minha-collection --report junit --output junit.xml
 ```
 
+Sem instalar nada, pelo npm:
+
+```powershell
+npx @reqdock/reqdock run ./minha-collection
+npx @reqdock/reqdock web      # abre a interface no navegador (dados em ./data)
+```
+
+`reqdock web` aceita `--port` (padrão 3456), `--data-dir` e `--no-open`. `reqdock app` abre o app desktop se o Electron estiver instalado.
+
 | Opção | Faz |
 | :--- | :--- |
 | `--var KEY=VALUE` | Variável extra (repetível) |
