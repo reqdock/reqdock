@@ -15,6 +15,20 @@
   "bin": {
     "reqdock": "./cli.js"
   },
+  "files": [
+    "cli.js",
+    "main.js",
+    "preload.js",
+    "server-fallback.js",
+    "main",
+    "renderer",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "electron .",
     "web": "node server-fallback.js",
